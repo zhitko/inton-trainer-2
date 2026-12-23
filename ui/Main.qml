@@ -167,6 +167,34 @@ ApplicationWindow {
             page.openAdvancedTemplatePage();
     }
 
+    function overlayHasModalDialog() {
+        const overlay = Overlay.overlay;
+        if (!overlay)
+            return false;
+        const kids = overlay.children;
+        for (let i = 0; i < kids.length; ++i) {
+            const item = kids[i];
+            // The drawer is a Popup too; Back should close it separately.
+            if (item === drawer)
+                continue;
+            if (item.visible && item.modal)
+                return true;
+        }
+        return false;
+    }
+
+    function handleAndroidBack() {
+        if (drawer.opened) {
+            drawer.close();
+            return;
+        }
+        // Calibration uses NoAutoClose, so Back must not pop the page under it.
+        if (vadCalibrationDialog.visible || overlayHasModalDialog())
+            return;
+        if (!stackView.busy && stackView.depth > 1)
+            stackView.pop();
+    }
+
     readonly property bool showBottomBar: !AppScale.useNavigationRail && settingsApi.showNavigationMenu
 
     // ── Scaled root ───────────────────────────────────────────────────────────
@@ -183,6 +211,19 @@ ApplicationWindow {
         Rectangle {
             anchors.fill: parent
             color: Theme.background(Material.theme)
+        }
+
+        // Qt forwards Android's back button and edge gesture as Qt.Key_Back.
+        // A window shortcut also works while a page control has keyboard focus;
+        // Qt Quick Controls gives open popups priority over this shortcut.
+        Shortcut {
+            sequence: "Back"
+            enabled: Qt.platform.os === "android"
+                     && (drawer.opened || stackView.depth > 1
+                         || vadCalibrationDialog.visible
+                         || window.overlayHasModalDialog())
+            autoRepeat: false
+            onActivated: window.handleAndroidBack()
         }
 
         // ── Navigation rail (wide windows) ────────────────────────────────────
