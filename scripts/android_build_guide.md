@@ -1,6 +1,6 @@
 # Android Build Guide — Intonation Trainer 2
 
-Package id: `by.intoncore.intontrainer2.zh` (Chinese edition). Native library: `libappinton-trainer-2_<abi>.so`. Later language apps use a different suffix (`.en`, `.ru`, `.de`, …) and a separate Play listing; the package id cannot be changed after the first upload.
+Package id: `by.intoncore.intontrainer2.zh` (Chinese edition) or `by.intoncore.intontrainer2.en` (English edition). Choose the base with `INTON_BASE=zh|en` (default `zh`). Native library: `libappinton-trainer-2_<abi>.so`. Each language is a separate Play listing; the package id cannot be changed after the first upload.
 
 Every Google Play upload is built from a **git tag**. Current production release: tag **`1.0.1`** (`versionName` `1.0.1`, `versionCode` 2). Public listing: [Intonation Trainer 2 (Chinese)](https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh). See [Release versioning](#release-versioning-git-tags) below.
 
@@ -34,7 +34,7 @@ Default bump is **PATCH** unless the release notes call for minor or major. Ever
 1. Choose the next semver (PATCH unless a MINOR/MAJOR is warranted).
 2. Update `CMakeLists.txt`: `project(inton-trainer-2 VERSION x.y.z)` and `QT_ANDROID_VERSION_CODE` (previous + 1).
 3. Record the row in the table above. Update the version line in this intro.
-4. Add English and Russian **What’s new** for that version in `packaging/google-play/store-listing.md`.
+4. Add English and Russian **What’s new** for that version in `bases/zh/packaging/google-play/store-listing.md`.
 5. Commit the version bump, then create an annotated tag on that commit:
 
 ```bash
@@ -45,10 +45,10 @@ git tag -a 1.0.2 -m "Play release 1.0.2 (versionCode 3)"
 
 ```bash
 git checkout 1.0.2
-./scripts/build_android.sh arm64-v8a release
+INTON_BASE=zh ./scripts/build_android.sh arm64-v8a release
 ```
 
-7. Upload `build_android_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab` to Play. Paste the matching What’s new from `store-listing.md`.
+7. Upload `build_android_zh_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab` to Play. Paste the matching What’s new from `bases/zh/packaging/google-play/store-listing.md`.
 8. Keep the tag (and a source archive of that tag) for as long as the binary is distributed — required for the ALGLIB/GPL source offer. See `licenses/THIRD_PARTY_NOTICES.md`.
 
 Do not upload an AAB that does not correspond to a tag. If the Console rejects an artifact, fix it, bump PATCH + `versionCode`, tag again, and upload the new AAB.
@@ -90,7 +90,7 @@ Play Store uploads should use **arm64-v8a only**.
 ### Device / Play ARM64 (APK + AAB)
 
 ```bash
-./scripts/build_android.sh arm64-v8a release
+INTON_BASE=zh ./scripts/build_android.sh arm64-v8a release
 ```
 
 The script configures CMake, compiles `appinton-trainer-2`, then packages both Qt targets: **`apk`** (sideload / emulator) and **`aab`** (Play). Gradle uses JDK 21 via `GRADLE_OPTS`.
@@ -106,14 +106,14 @@ export GRADLE_OPTS="-Dorg.gradle.java.home=${JAVA_HOME}"
 Typical outputs:
 
 ```
-build_android_arm64-v8a/android-build/build/outputs/apk/release/android-build-release.apk
-build_android_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab
-build_android_arm64-v8a/android-build/build/outputs/native-debug-symbols/release/native-debug-symbols.zip
+build_android_zh_arm64-v8a/android-build/build/outputs/apk/release/android-build-release.apk
+build_android_zh_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab
+build_android_zh_arm64-v8a/android-build/build/outputs/native-debug-symbols/release/native-debug-symbols.zip
 ```
 
 The script also lists `BUNDLE-METADATA/com.android.tools.build.debugsymbols/` inside the release AAB. Play extracts those automatically; do not upload the ZIP unless that metadata is missing.
 
-Build directory names follow the NDK ABI: `build_android_arm64-v8a`, `build_android_x86_64`, `build_android_armeabi-v7a`.
+Build directory names include the language base and the NDK ABI: `build_android_zh_arm64-v8a`, `build_android_en_x86_64`, `build_android_zh_armeabi-v7a`.
 
 ### x86_64 emulator (local development)
 
@@ -168,8 +168,8 @@ Fails if any 64-bit `.so` has ELF `LOAD` alignment below `2**14`, if APK zip ali
 ### `scripts/run_emulator.sh`
 
 ```bash
-./scripts/run_emulator.sh [avd_name]
-./scripts/run_emulator.sh --tablet 7
+INTON_BASE=zh ./scripts/run_emulator.sh [avd_name]
+INTON_BASE=en ./scripts/run_emulator.sh --tablet 7
 ./scripts/run_emulator.sh --tablet 10
 ./scripts/run_emulator.sh --gesture
 ./scripts/run_emulator.sh --screenshot home
@@ -181,15 +181,15 @@ Fails if any 64-bit `.so` has ELF `LOAD` alignment below `2**14`, if APK zip ali
 | AVD | Argument, or the first name from `emulator -list-avds` |
 | Tablets | `--tablet 7` / `--tablet 10` create and boot Play listing AVDs (`PlayTablet7_x86_64`, `PlayTablet10_x86_64`) if they do not exist, then force portrait `1200×1920` or `1600×2560` |
 | Gesture nav | `--gesture` creates and boots `Pixel7a_gesture_x86_64` (Pixel 7a, `1080×2400`) and switches SystemUI to gesture navigation (`navigation_mode=2`). `Pixel7a_x86_64` stays on 3-button nav for Play phone screenshots. |
-| Screenshots | `--screenshot [name]` writes a PNG under `packaging/google-play/screenshots/{phone,tablet7,tablet10}/` (`home` → `1_home.png`, …) |
+| Screenshots | `--screenshot [name]` writes a PNG under `bases/<zh\|en>/packaging/google-play/screenshots/{phone,tablet7,tablet10}/` (`home` → `1_home.png`, …) |
 | Pre-flight | Requires executable `emulator` and `adb` under `$ANDROID_SDK` |
 | Boot timeout | `BOOT_TIMEOUT_SEC` (default 120; tablet boots use 240 if the default is still in effect) |
 | Emulator log | `$BUILD_DIR/emulator.log` (dumped if the emulator process dies) |
 | Logcat | Started before `am start`; crash-filtered dump if the process is gone |
-| APK search | `build_android_x86_64` first, then `build_android_arm64-v8a` (debug, then release, then unsigned) |
-| Launch | `adb shell am start -n by.intoncore.intontrainer2.zh/org.qtproject.qt.android.bindings.QtActivity` |
+| APK search | `build_android_<base>_x86_64` first, then `build_android_<base>_arm64-v8a` (debug, then release, then unsigned) |
+| Launch | `adb shell am start -n by.intoncore.intontrainer2.<base>/org.qtproject.qt.android.bindings.QtActivity` |
 
-`--logcat` streams live logcat and always writes `build_android_arm64-v8a/logcat.log`, even if you installed an x86_64 APK. After a normal launch, inspect `$BUILD_DIR/logcat.log` (the dir of the APK that was found).
+`--logcat` streams live logcat and always writes `build_android_<base>_arm64-v8a/logcat.log`, even if you installed an x86_64 APK. After a normal launch, inspect `$BUILD_DIR/logcat.log` (the dir of the APK that was found).
 
 Play Console tablet slots are **7-inch** and **10-inch** (there is no 19-inch slot). Use those flags for listing screenshots. The app is portrait-locked, so tablet captures stay portrait.
 
@@ -236,7 +236,7 @@ export GRADLE_OPTS="-Dorg.gradle.java.home=${JAVA_HOME}"
 
 cmake \
   -S . \
-  -B build_android_arm64-v8a \
+  -B build_android_zh_arm64-v8a \
   -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE="$HOME/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a \
@@ -251,9 +251,9 @@ cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DANDROID_SDK_ROOT="$HOME/Android/Sdk"
 
-cmake --build build_android_arm64-v8a --target appinton-trainer-2 -- -j"$(nproc)"
-cmake --build build_android_arm64-v8a --target apk -- -j"$(nproc)"
-cmake --build build_android_arm64-v8a --target aab -- -j"$(nproc)"
+cmake --build build_android_zh_arm64-v8a --target appinton-trainer-2 -- -j"$(nproc)"
+cmake --build build_android_zh_arm64-v8a --target apk -- -j"$(nproc)"
+cmake --build build_android_zh_arm64-v8a --target aab -- -j"$(nproc)"
 ```
 
 Do not call `androiddeployqt` by hand. Qt’s `apk` / `aab` CMake targets stage libs and generate the Gradle project.
@@ -279,7 +279,7 @@ export QT_ANDROID_KEYSTORE_ALIAS=inton-trainer-2
 export QT_ANDROID_KEYSTORE_STORE_PASS='<password>'
 export QT_ANDROID_KEYSTORE_KEY_PASS='<key-password>'
 
-./scripts/build_android.sh arm64-v8a release
+INTON_BASE=zh ./scripts/build_android.sh arm64-v8a release
 ```
 
 The script passes `-DQT_ANDROID_SIGN_AAB=ON` (and `QT_ANDROID_SIGN_APK`) at configure time. The keystore env vars must stay exported during the Gradle/`androiddeployqt` step — CMake `set()` is not enough.
@@ -310,7 +310,7 @@ What the repo does:
 Confirm after a release build:
 
 ```bash
-unzip -l build_android_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab \
+unzip -l build_android_zh_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab \
   | grep com.android.tools.build.debugsymbols
 ```
 
@@ -382,8 +382,8 @@ What the repo does:
 Confirm locally (also done automatically by the build script):
 
 ```bash
-APK=build_android_arm64-v8a/android-build/build/outputs/apk/release/android-build-release-unsigned.apk
-AAB=build_android_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab
+APK=build_android_zh_arm64-v8a/android-build/build/outputs/apk/release/android-build-release-unsigned.apk
+AAB=build_android_zh_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab
 ./scripts/check_16kb_alignment.sh "$APK" "$AAB"
 ```
 
@@ -417,17 +417,19 @@ must not be packaged into a 64-bit Play artifact.
 
 ## Runtime assets
 
-On Android, `CMakeLists.txt` copies `settings.ini` and `data/` into `android/assets/` so `androiddeployqt` packs them into the APK (extracted under `AppDataLocation` on device).
+On Android, `CMakeLists.txt` copies the selected base `settings.ini` and `data/` into the generated `android-package/assets/` directory so `androiddeployqt` packs them into the APK (extracted under `AppDataLocation` on device).
 
-`android/assets/` is gitignored — it is generated at build time. Rebuild after changing templates or `settings.ini`. Recordings are written to app-private storage (`AppDataLocation/data/records`); `MediaStore` is not required.
+Those assets are generated at build time from `bases/<zh|en>/`. Rebuild after changing templates or the base `settings.ini`. Recordings are written to app-private storage (`AppDataLocation/data/records`); `MediaStore` is not required.
 
 ---
 
 ## Package source (`android/`)
 
-### `android/AndroidManifest.xml`
+### `android/AndroidManifest.xml.in`
 
-- Package: `by.intoncore.intontrainer2.zh` (permanent once uploaded to Play)
+CMake fills `@INTON_PACKAGE_NAME@` and `@INTON_APP_NAME@` from the selected base and writes the manifest into the generated Android package directory.
+
+- Package: `by.intoncore.intontrainer2.zh` or `by.intoncore.intontrainer2.en` (permanent once uploaded to Play)
 - Permission: **`RECORD_AUDIO` only**
 - Qt Core’s `INTERNET` / `WRITE_EXTERNAL_STORAGE` are stripped (`tools:node="remove"` and no `%%INSERT_PERMISSIONS%%` placeholder)
 - Required feature: `android.hardware.microphone`
@@ -453,7 +455,7 @@ upgrade changes the AGP version, then re-apply the `ndk` block.
 
 ### CMake target properties (`CMakeLists.txt`)
 
-`QT_ANDROID_PACKAGE_SOURCE_DIR`, target/compile SDK **36**, min SDK 26, package `by.intoncore.intontrainer2.zh`, `QT_ANDROID_VERSION_NAME` from `PROJECT_VERSION` (git tag), `QT_ANDROID_VERSION_CODE` incremented per Play upload, `QT_ANDROID_LEGACY_PACKAGING FALSE`. Native link flags `-Wl,-z,max-page-size=16384` / `-Wl,-z,common-page-size=16384` and CMake `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` for Play’s 16 KB page-size requirement. Android Release compiles with `-g` so AGP can extract FULL native symbols.
+`QT_ANDROID_PACKAGE_SOURCE_DIR` points at the generated package directory, target/compile SDK **36**, min SDK 26, package `by.intoncore.intontrainer2.zh` or `.en` from `INTON_BASE`, `QT_ANDROID_VERSION_NAME` from `PROJECT_VERSION` (git tag), `QT_ANDROID_VERSION_CODE` incremented per Play upload, `QT_ANDROID_LEGACY_PACKAGING FALSE`. Native link flags `-Wl,-z,max-page-size=16384` / `-Wl,-z,common-page-size=16384` and CMake `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` for Play’s 16 KB page-size requirement. Android Release compiles with `-g` so AGP can extract FULL native symbols.
 
 OpenMP: desktop uses `find_package(OpenMP)`; Android locates NDK `libomp` and links the `AndroidOMP` imported target. alglib `kernels_avx2.cpp` / `kernels_fma.cpp` / `kernels_sse2.cpp` are omitted on Android.
 
@@ -462,18 +464,18 @@ OpenMP: desktop uses `find_package(OpenMP)`; Android locates NDK `libomp` and li
 ## App icons
 
 The Chinese launcher and adaptive icons are generated from
-`packaging/google-play/icon-512-zh.png` (中文 mark). The manifest already
+`bases/zh/packaging/google-play/icon-512-zh.png` (中文 mark). The manifest already
 references `@mipmap/ic_launcher` and `@mipmap/ic_launcher_round`.
 
 Legacy launcher resources:
 
 ```
-android/res/mipmap-mdpi/ic_launcher.png         (48×48)
-android/res/mipmap-hdpi/ic_launcher.png         (72×72)
-android/res/mipmap-xhdpi/ic_launcher.png        (96×96)
-android/res/mipmap-xxhdpi/ic_launcher.png       (144×144)
-android/res/mipmap-xxxhdpi/ic_launcher.png      (192×192)
-android/res/mipmap-mdpi/ic_launcher_round.png   (48×48)
+bases/zh/android/res/mipmap-mdpi/ic_launcher.png         (48×48)
+bases/zh/android/res/mipmap-hdpi/ic_launcher.png         (72×72)
+bases/zh/android/res/mipmap-xhdpi/ic_launcher.png        (96×96)
+bases/zh/android/res/mipmap-xxhdpi/ic_launcher.png       (144×144)
+bases/zh/android/res/mipmap-xxxhdpi/ic_launcher.png      (192×192)
+bases/zh/android/res/mipmap-mdpi/ic_launcher_round.png   (48×48)
 … (same sizes for round variants)
 ```
 
@@ -482,37 +484,37 @@ Adaptive resources:
 ```
 android/res/mipmap-anydpi-v26/ic_launcher.xml
 android/res/mipmap-anydpi-v26/ic_launcher_round.xml
-android/res/drawable-mdpi/ic_launcher_foreground.png       (108×108)
-android/res/drawable-hdpi/ic_launcher_foreground.png       (162×162)
-android/res/drawable-xhdpi/ic_launcher_foreground.png      (216×216)
-android/res/drawable-xxhdpi/ic_launcher_foreground.png     (324×324)
-android/res/drawable-xxxhdpi/ic_launcher_foreground.png    (432×432)
+bases/zh/android/res/drawable-mdpi/ic_launcher_foreground.png       (108×108)
+bases/zh/android/res/drawable-hdpi/ic_launcher_foreground.png       (162×162)
+bases/zh/android/res/drawable-xhdpi/ic_launcher_foreground.png      (216×216)
+bases/zh/android/res/drawable-xxhdpi/ic_launcher_foreground.png     (324×324)
+bases/zh/android/res/drawable-xxxhdpi/ic_launcher_foreground.png    (432×432)
 android/res/values/colors.xml                              (#F9F9FF background)
 ```
 
 The opaque **512×512** Play Console icon for this Chinese edition is
-`packaging/google-play/icon-512-zh.png`. The same file is the source for the
-Android launcher / adaptive icons under `android/res/`.
+`bases/zh/packaging/google-play/icon-512-zh.png`. The same file is the source for the
+Android launcher / adaptive icons under `bases/zh/android/res/`. English icons live under `bases/en/`.
 
 The upload-ready **1024×500** feature graphic is
-`packaging/google-play/feature-graphic-zh.png` (24-bit sRGB PNG, no alpha).
+`bases/zh/packaging/google-play/feature-graphic-zh.png` (24-bit sRGB PNG, no alpha).
 Its editable vector source is `feature-graphic-zh.svg` in the same folder.
 The graphic uses the Chinese-edition mark, the app palette, and a simplified
 pitch-comparison result. If the SVG changes, regenerate the Play asset from
 the project root:
 
 ```bash
-convert packaging/google-play/feature-graphic-zh.svg \
+convert bases/zh/packaging/google-play/feature-graphic-zh.svg \
   -background '#f9f9ff' -alpha remove -alpha off \
-  \( packaging/google-play/icon-512-zh.png -resize 76x76 \) \
+  \( bases/zh/packaging/google-play/icon-512-zh.png -resize 76x76 \) \
   -geometry +62+49 -composite -alpha off \
-  PNG24:packaging/google-play/feature-graphic-zh.png
+  PNG24:bases/zh/packaging/google-play/feature-graphic-zh.png
 ```
 
 Store listing copy (EN/RU app name, short description, full description,
 contact fields, category, and What’s new) is in
-`packaging/google-play/store-listing.md`. Phone, 7-inch, and 10-inch
-screenshots used on the listing are in `packaging/google-play/screenshots/`
+`bases/zh/packaging/google-play/store-listing.md`. Phone, 7-inch, and 10-inch
+screenshots used on the listing are in `bases/zh/packaging/google-play/screenshots/`
 (see that folder’s README). All listing artwork is separate from the APK/AAB.
 
 ---
@@ -601,8 +603,8 @@ The Chinese edition is live:
 
 https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh
 
-Paste-ready copy lives in `packaging/google-play/store-listing.md`. Folder
-index: `packaging/google-play/README.md`. Use those files when editing the
+Paste-ready copy lives in `bases/zh/packaging/google-play/store-listing.md`. Folder
+index: `bases/zh/packaging/google-play/README.md`. Use those files when editing the
 listing or preparing the next tagged upload.
 
 Default locale is **English (United States)**; add **Russian** as a
@@ -633,7 +635,7 @@ and descriptions; **Store settings** for category, email, and website.
 Listing screenshots (uploaded): 6 phone (`screenshots/phone/`, `1080×2400`),
 6 seven-inch tablet (`screenshots/tablet7/`, `1200×1920`), and 6 ten-inch
 tablet (`screenshots/tablet10/`, `1600×2560`). Screen index:
-`packaging/google-play/screenshots/README.md`.
+`bases/zh/packaging/google-play/screenshots/README.md`.
 
 Do not upload the desktop captures in `docs/screenshots/`.
 
@@ -665,10 +667,10 @@ documentation on **13 September 2026**.
 | Font Awesome 7 on Android | Fixed (weight + `qrc:` paths) |
 | Keystore files gitignored | `*.jks`, `*.keystore` |
 | Launcher icons | Legacy, round, and adaptive resources added; manifest wired |
-| Play Console icon | 512×512 RGBA PNG, 220 KB: `packaging/google-play/icon-512-zh.png` (Chinese copy of `icon-512.png`) |
-| Feature graphic | Upload-ready 1024×500 24-bit sRGB PNG with no alpha: `packaging/google-play/feature-graphic-zh.png`; editable SVG source is alongside it |
-| Store listing screenshots | 6 phone + 6 seven-inch + 6 ten-inch Android captures in `packaging/google-play/screenshots/` (uploaded to the Play listing) |
-| Store listing text | EN/RU app name, short description, full description, What’s new, contact, category, and alt text in `packaging/google-play/store-listing.md` |
+| Play Console icon | 512×512 RGBA PNG, 220 KB: `bases/zh/packaging/google-play/icon-512-zh.png` (Chinese copy of `icon-512.png`) |
+| Feature graphic | Upload-ready 1024×500 24-bit sRGB PNG with no alpha: `bases/zh/packaging/google-play/feature-graphic-zh.png`; editable SVG source is alongside it |
+| Store listing screenshots | 6 phone + 6 seven-inch + 6 ten-inch Android captures in `bases/zh/packaging/google-play/screenshots/` (uploaded to the Play listing) |
+| Store listing text | EN/RU app name, short description, full description, What’s new, contact, category, and alt text in `bases/zh/packaging/google-play/store-listing.md` |
 | Play Console account | Verified |
 | Open-source licences | Offline in-app notices and full texts added for Qt/LGPL, ALGLIB/GPL, SPTK and embedded components, Font Awesome/OFL, and LLVM OpenMP; source/relinking offer documented |
 | Privacy policy (HTTPS) | Published at [https://intontrainer.by/intontrainer2policy.html](https://intontrainer.by/intontrainer2policy.html) (revised 10 September 2026). Covers microphone access, on-device WAV recordings and scores, local retention/deletion, no upload/sharing, no Internet permission, and `allowBackup=false`. Paste this URL into the Play Console privacy-policy field. |
@@ -685,7 +687,7 @@ below in mind for later tagged uploads and other language editions.
 |---|---|
 | **Upload key and Play App Signing** | Keep the upload keystore backed up and separate from the Play signing key. Enable 2-Step Verification for Console users. |
 | **Release identity** | Package `by.intoncore.intontrainer2.zh` is set and published. Further uploads of this Chinese app use a new git tag (`MAJOR.MINOR.PATCH`) and a higher `versionCode`. English/Russian/… editions need new packages (`.en`, `.ru`, …) and new Play listings; a package name cannot be changed after publishing. |
-| **Listing copy and artwork** | When the next tag ships, paste the matching What’s new from `packaging/google-play/store-listing.md`. Keep Data safety aligned with the [privacy policy](https://intontrainer.by/intontrainer2policy.html). |
+| **Listing copy and artwork** | When the next tag ships, paste the matching What’s new from `bases/zh/packaging/google-play/store-listing.md`. Keep Data safety aligned with the [privacy policy](https://intontrainer.by/intontrainer2policy.html). |
 | **16 KB runtime QA** | Static ELF/zip/AAB checks already pass. On devices that boot with 16 KB pages, confirm `adb shell getconf PAGE_SIZE` is `16384` and run recording/playback. |
 | **Physical ARM64 QA** | Confirm microphone permission, recording/VAD, guided mode, packaged templates, record saving/deletion, offline behavior, and startup on a physical ARM64 device after each Play upload. |
 | **Developer verification** | Check Play Console account identity and package registration. Enforcement begins 30 September 2026 for participating stores in Brazil, Indonesia, Singapore, and Thailand, then expands globally in 2027; most existing verified Play developers need no extra identity action. |

@@ -7,9 +7,10 @@
 # settings.ini, the reference recordings in data/patterns, and the license texts.
 #
 # Usage:
-#   ./scripts/build_windows.sh [release|debug]
+#   ./scripts/build_windows.sh [zh|en] [release|debug]
 #
-# Defaults: release
+# Defaults: INTON_BASE=zh, release
+# Language base may also be set with INTON_BASE=zh|en.
 #
 # Environment:
 #   QT_ROOT               Qt installation root (default: $HOME/Qt/6.12.0)
@@ -46,6 +47,8 @@ QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.0}"
 APP_TARGET="appinton-trainer-2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=scripts/inton_base.sh
+source "$SCRIPT_DIR/inton_base.sh"
 
 BUILD_TYPE="release"
 HOST=""
@@ -72,13 +75,13 @@ declare -A SYSTEM_DLL=()
 
 usage() {
     cat <<EOF
-Usage: ./scripts/build_windows.sh [release|debug]
+Usage: ./scripts/build_windows.sh [zh|en] [release|debug]
 
 Builds a 64-bit Windows folder with Qt, QML modules, multimedia plugins,
 the OpenMP runtime, settings.ini, and reference recordings, then zips it.
 
 Output:
-  build_windows/IntonTrainer2-<version>-win64.zip
+  build_windows_<base>/IntonTrainer2-<base>-<version>-win64.zip
 
 See the header of scripts/build_windows.sh for environment variables
 and toolchain requirements.
@@ -583,16 +586,9 @@ check_sources() {
         die "3rdparty/SPTK is missing. Clone it as described in README.md."
     [[ -f "$PROJECT_ROOT/3rdparty/alglib-cpp/src/ap.cpp" ]] || \
         die "3rdparty/alglib-cpp is missing. Unpack ALGLIB as described in README.md."
-    [[ -f "$PROJECT_ROOT/settings.ini" ]] || die "settings.ini is missing from the project root"
-    local wavs
-    wavs="$(find "$PROJECT_ROOT/data/patterns" -iname '*.wav' -type f 2>/dev/null | wc -l | tr -d ' ')"
-    [[ "${wavs:-0}" -gt 0 ]] || \
-        die "data/patterns has no WAV templates. Place the reference recordings there before packaging."
-    [[ -f "$PROJECT_ROOT/res/icons/intontrainer.ico" ]] || \
-        die "res/icons/intontrainer.ico is missing"
-    if [[ ! -f "$PROJECT_ROOT/res/icons/intontrainer.rc" ]]; then
-        printf 'IDI_ICON1 ICON "intontrainer.ico"\n' > "$PROJECT_ROOT/res/icons/intontrainer.rc"
-    fi
+    inton_base_require_files
+    [[ -f "$INTON_ICONS/intontrainer.ico" ]] || \
+        die "$INTON_ICONS/intontrainer.ico is missing"
     VERSION="$(sed -n 's/^project(.*VERSION[[:space:]]\([0-9][.0-9]*\).*/\1/p' "$PROJECT_ROOT/CMakeLists.txt" | head -1)"
     [[ -n "$VERSION" ]] || VERSION="0"
 }
@@ -602,8 +598,8 @@ configure_and_build() {
     local target_ver host_ver rc_include
     command -v cmake >/dev/null 2>&1 || die "cmake is required"
     target_ver="$(qt_version "$QT_WINDOWS")" || die "Not a Qt kit: $QT_WINDOWS"
-    rc_include="$(to_cmake_path "$PROJECT_ROOT/res/icons")"
-    BUILD_DIR="$PROJECT_ROOT/build_windows"
+    rc_include="$(to_cmake_path "$INTON_ICONS")"
+    BUILD_DIR="$PROJECT_ROOT/build_windows_${INTON_BASE}"
     mkdir -p "$BUILD_DIR"
     # qmlcachegen treats the build directory as a QML import path. A Wine
     # prefix there contains dosdevices/z: -> /, so the scanner walks the
@@ -617,6 +613,7 @@ configure_and_build() {
         -B "$BUILD_DIR"
         -DCMAKE_PREFIX_PATH="$(to_cmake_path "$QT_WINDOWS")"
         -DQT_NO_QTPATHS_DEPLOYMENT_WARNING=ON
+        -DINTON_BASE="$INTON_BASE"
     )
 
     if [[ "$TOOLCHAIN" == "msvc" ]]; then
@@ -1134,10 +1131,10 @@ copy_bundled_data() {
     local dest="$1"
     local wavs
     mkdir -p "$dest/data/records" "$dest/data/patterns"
-    cp -a "$PROJECT_ROOT/data/patterns/." "$dest/data/patterns/"
-    if [[ -d "$PROJECT_ROOT/data/test" ]]; then
+    cp -a "$INTON_PATTERNS/." "$dest/data/patterns/"
+    if [[ -d "$INTON_DATA/test" ]]; then
         mkdir -p "$dest/data/test"
-        cp -a "$PROJECT_ROOT/data/test/." "$dest/data/test/"
+        cp -a "$INTON_DATA/test/." "$dest/data/test/"
     fi
     wavs="$(find "$dest/data/patterns" -iname '*.wav' -type f | wc -l | tr -d ' ')"
     [[ "${wavs:-0}" -gt 0 ]] || die "No reference WAV files were copied into the package"
@@ -1153,7 +1150,7 @@ package_app() {
     cp -a "$exe" "$PACKAGE_DIR/IntonTrainer2.exe"
     cp -a "$PROJECT_ROOT/LICENSE" "$PACKAGE_DIR/LICENSE"
     cp -a "$PROJECT_ROOT/licenses/." "$PACKAGE_DIR/licenses/"
-    cp -a "$PROJECT_ROOT/settings.ini" "$PACKAGE_DIR/settings.ini"
+    cp -a "$INTON_SETTINGS" "$PACKAGE_DIR/settings.ini"
     copy_bundled_data "$PACKAGE_DIR"
     write_package_readme
 
@@ -1234,12 +1231,12 @@ package_app() {
         require_root_dll "$omp_name"
     fi
     [[ -f "$PACKAGE_DIR/settings.ini" ]] || die "settings.ini was not copied into the package"
-    cp -a "$PROJECT_ROOT/settings.ini" "$PACKAGE_DIR/settings.ini"
+    cp -a "$INTON_SETTINGS" "$PACKAGE_DIR/settings.ini"
 
     if [[ "$BUILD_TYPE" == "debug" ]]; then
         suffix="-debug"
     fi
-    ZIP_PATH="$BUILD_DIR/IntonTrainer2-${VERSION}-win64${suffix}.zip"
+    ZIP_PATH="$BUILD_DIR/IntonTrainer2-${INTON_BASE}-${VERSION}-win64${suffix}.zip"
     make_zip
 
     local dll_count
@@ -1256,13 +1253,16 @@ package_app() {
 
 main() {
     local arg
+    INTON_BASE_ARG=""
     for arg in "$@"; do
         case "$arg" in
             -h|--help) usage; exit 0 ;;
+            zh|en) INTON_BASE_ARG="$arg" ;;
             release|debug) BUILD_TYPE="$arg" ;;
-            *) die "Unknown argument '$arg'. Usage: ./scripts/build_windows.sh [release|debug]" ;;
+            *) die "Unknown argument '$arg'. Usage: ./scripts/build_windows.sh [zh|en] [release|debug]" ;;
         esac
     done
+    inton_base_resolve
 
     detect_host
     resolve_jobs

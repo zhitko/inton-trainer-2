@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=@INTON_APP_NAME@
+Comment=@INTON_DESKTOP_COMMENT@
+Exec=appinton-trainer-2
+Icon=by.intontrainer.IntonTrainer2
+Terminal=false
+Categories=Education;AudioVideo;Audio;
+StartupWMClass=appinton-trainer-2

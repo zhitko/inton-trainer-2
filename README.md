@@ -223,11 +223,12 @@ cd 3rdparty/ten-vad && git checkout 22a3bcd && cd ../..
 #### Linux/macOS
 
 ```bash
-mkdir build
-cd build
-cmake ..
-cmake --build . --target appinton-trainer-2 -- -j2
+cp .env.example .env   # set INTON_BASE=zh or INTON_BASE=en
+cmake -S . -B build_zh
+cmake --build build_zh --target appinton-trainer-2 -- -j2
 ```
+
+CMake and the packaging scripts read `INTON_BASE` from `.env`, so the IDE can configure without extra `-DINTON_BASE` flags. Use `-B build_en` after setting `INTON_BASE=en` for the English edition. Each language base keeps its own settings, icons, templates, and packaging text under `bases/zh/` or `bases/en/`.
 
 #### Linux AppImage
 
@@ -236,13 +237,13 @@ cmake --build . --target appinton-trainer-2 -- -j2
 It needs the Qt **gcc_64** kit. The image runs on systems whose glibc is at least as new as the machine that built it. The microphone uses the host PulseAudio or PipeWire library.
 
 ```bash
-QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_appimage.sh release
+QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_appimage.sh zh release
 ```
 
 The image is written to:
 
 ```
-build_appimage/IntonTrainer2-<version>-x86_64.AppImage
+build_appimage_zh/IntonTrainer2-zh-<version>-x86_64.AppImage
 ```
 
 Keep that file in a writable directory. On first launch the app copies `settings.ini` and `data/patterns` beside it. `statistics.json` and `data/records` stay there.
@@ -268,13 +269,13 @@ ln -sfn win64_mingw "$HOME/Qt/6.12.0/mingw_64"
 The compiler must be GCC 13 with the posix thread model. aqt writes the kit to `~/Qt/6.12.0/win64_mingw`; the symlink is the path the script expects. Then:
 
 ```bash
-QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_windows.sh release
+QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_windows.sh zh release
 ```
 
 The zip is written to:
 
 ```
-build_windows/IntonTrainer2-<version>-win64.zip
+build_windows_zh/IntonTrainer2-zh-<version>-win64.zip
 ```
 
 Extract it to a writable directory and run `IntonTrainer2.exe`. Settings and recordings are stored beside the executable. Reference templates are in `data/patterns`.
@@ -296,7 +297,7 @@ chmod +x scripts/build_android.sh
 
 The script produces an APK and an Android App Bundle (`.aab`). Release AAB:
 
-`build_android_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab`
+`build_android_zh_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab`
 
 See `scripts/android_build_guide.md` for signing, target SDK 36, and Play Console steps.
 
@@ -324,7 +325,7 @@ Use `--logcat` mode to stream logs from a running device:
 
 After building, the executable will be located in the build directory:
 
-- **Linux/macOS**: `./appinton-trainer-2`
+- **Linux/macOS**: `./build_zh/appinton-trainer-2` (or `./build_en/appinton-trainer-2`)
 - **Windows**: `Release\appinton-trainer-2.exe`
 
 Prebuilt desktop packages are on [intontrainer.by](https://intontrainer.by/#download-inton2-ch):
@@ -386,7 +387,7 @@ inton-trainer-2/
 │   └── ui/                             # QML resource copies (components/, pages/, utils/)
 ├── i18n/                               # Translation files (EN, RU)
 ├── android/                            # Android packaging
-│   ├── AndroidManifest.xml
+│   ├── AndroidManifest.xml.in
 │   └── res/values/styles.xml
 ├── scripts/                            # Android, Windows, and Linux AppImage builds
 │   ├── build_android.sh
@@ -398,15 +399,15 @@ inton-trainer-2/
 │   ├── data_flow.md
 │   ├── settings_guide_ru.md
 │   └── ui_screens.md
-├── data/
-│   ├── patterns/                       # Reference WAV templates (organized in folders)
-│   └── records/                        # User microphone recordings
+├── bases/
+│   ├── zh/                             # Chinese edition: settings, icons, listing, patterns
+│   └── en/                             # English edition: settings, icons, listing, patterns
+├── cmake/IntonBase.cmake               # Selects bases/zh or bases/en at configure time
 ├── 3rdparty/
 │   ├── SPTK/                           # Speech Signal Processing Toolkit 4.3
 │   ├── alglib-cpp/                     # ALGLIB 4.06.0 (spline math)
 │   └── ten-vad/                        # Local VAD package
 ├── CMakeLists.txt
-├── settings.ini                        # Default user preferences
 └── README.md
 ```
 

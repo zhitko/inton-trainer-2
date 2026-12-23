@@ -7,6 +7,9 @@ project(inton-trainer-2 VERSION 1.0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+include(IntonBase)
+
 find_package(Qt6 6.12 REQUIRED COMPONENTS Quick Multimedia LinguistTools)
 
 # ---------------------------------------------------------------------------
@@ -165,6 +168,13 @@ set(qml_singletons
 set_source_files_properties(${qml_singletons}
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
+set_source_files_properties(${INTON_ICON_PNG}
+    PROPERTIES QT_RESOURCE_ALIAS res/icons/intontrainer.png)
+set_source_files_properties(${INTON_GUIDE_EN}
+    PROPERTIES QT_RESOURCE_ALIAS docs/quick_guide_en.md)
+set_source_files_properties(${INTON_GUIDE_RU}
+    PROPERTIES QT_RESOURCE_ALIAS docs/quick_guide_ru.md)
+
 qt_add_qml_module(appinton-trainer-2
     URI inton-trainer-2
     VERSION 1.0
@@ -215,11 +225,11 @@ qt_add_qml_module(appinton-trainer-2
         res/fonts/fa-brands-400.ttf
         res/fonts/fa-regular-400.ttf
         res/fonts/fa-solid-900.ttf
-        res/icons/intontrainer.png
+        ${INTON_ICON_PNG}
         res/images/wave.png
         LICENSE
-        docs/quick_guide_ch_en.md
-        docs/quick_guide_ch_ru.md
+        ${INTON_GUIDE_EN}
+        ${INTON_GUIDE_RU}
         docs/privacy_policy_en.md
         docs/privacy_policy_ru.md
         licenses/THIRD_PARTY_NOTICES.md
@@ -245,13 +255,15 @@ qt_add_translations(appinton-trainer-2
 )
 
 if(WIN32)
-    target_sources(appinton-trainer-2 PRIVATE res/icons/intontrainer.rc)
+    set(INTON_RC_FILE "${CMAKE_BINARY_DIR}/intontrainer.rc")
+    file(WRITE "${INTON_RC_FILE}" "IDI_ICON1 ICON \"${INTON_ICON_ICO}\"\n")
+    target_sources(appinton-trainer-2 PRIVATE "${INTON_RC_FILE}")
 endif()
 
-if(APPLE)
-    set_source_files_properties(res/icons/intontrainer.icns
+if(APPLE AND EXISTS "${INTON_ICON_ICNS}")
+    set_source_files_properties(${INTON_ICON_ICNS}
         PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    target_sources(appinton-trainer-2 PRIVATE res/icons/intontrainer.icns)
+    target_sources(appinton-trainer-2 PRIVATE ${INTON_ICON_ICNS})
 endif()
 
 set_target_properties(appinton-trainer-2 PROPERTIES
@@ -263,24 +275,36 @@ set_target_properties(appinton-trainer-2 PROPERTIES
 )
 
 set_property(SOURCE main.cpp APPEND PROPERTY
-    COMPILE_DEFINITIONS PROJECT_VERSION="${PROJECT_VERSION}"
+    COMPILE_DEFINITIONS
+        PROJECT_VERSION="${PROJECT_VERSION}"
+        INTON_BASE="${INTON_BASE}"
+        INTON_APP_NAME="${INTON_APP_NAME}"
 )
 
 if(ANDROID)
+    set(INTON_ANDROID_PACKAGE_DIR "${CMAKE_BINARY_DIR}/android-package")
+    file(MAKE_DIRECTORY "${INTON_ANDROID_PACKAGE_DIR}")
+    file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/android/"
+        DESTINATION "${INTON_ANDROID_PACKAGE_DIR}"
+        PATTERN "assets" EXCLUDE
+        PATTERN "AndroidManifest.xml" EXCLUDE
+        PATTERN "AndroidManifest.xml.in" EXCLUDE)
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/android/AndroidManifest.xml.in"
+        "${INTON_ANDROID_PACKAGE_DIR}/AndroidManifest.xml"
+        @ONLY)
+    file(COPY "${INTON_ANDROID_RES_DIR}/"
+        DESTINATION "${INTON_ANDROID_PACKAGE_DIR}/res")
+
     set_target_properties(appinton-trainer-2 PROPERTIES
-        QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
+        QT_ANDROID_PACKAGE_SOURCE_DIR "${INTON_ANDROID_PACKAGE_DIR}"
         QT_ANDROID_TARGET_SDK_VERSION 36
         QT_ANDROID_COMPILE_SDK_VERSION 36
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_VERSION_CODE 2  # increment on every Play AAB; must match the git tag table
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        # App name shown on launcher. Include the trained language in
-        # parentheses so later editions (English, Russian, …) stay distinct.
-        QT_ANDROID_APP_NAME "Intonation Trainer 2 (Chinese)"
-        # Package identifier. Language suffix is required: this Chinese
-        # edition is .zh. Later Play apps use .en, .ru, .de, … — the id
-        # cannot change after the first upload.
-        QT_ANDROID_PACKAGE_NAME "by.intoncore.intontrainer2.zh"
+        QT_ANDROID_APP_NAME "${INTON_APP_NAME}"
+        QT_ANDROID_PACKAGE_NAME "${INTON_PACKAGE_NAME}"
         # Uncompressed native libs, 16 KB zip-aligned by AGP 9.2. Required
         # so Play-generated APKs mmap .so files on 16 KB page-size devices.
         # Address Sanitizer builds should override this to TRUE.
@@ -310,12 +334,19 @@ if(ANDROID)
     # them into the APK (extracted to AppDataLocation on device).
     add_custom_target(copy_runtime_resources ALL
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_SOURCE_DIR}/settings.ini"
-            "${CMAKE_SOURCE_DIR}/android/assets/settings.ini"
+            "${INTON_SETTINGS_FILE}"
+            "${INTON_ANDROID_PACKAGE_DIR}/assets/settings.ini"
+        COMMAND ${CMAKE_COMMAND} -E rm -rf
+            "${INTON_ANDROID_PACKAGE_DIR}/assets/data/patterns"
         COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_SOURCE_DIR}/data"
-            "${CMAKE_SOURCE_DIR}/android/assets/data"
-        COMMENT "Copying settings.ini and data/ to APK assets"
+            "${INTON_PATTERNS_DIR}"
+            "${INTON_ANDROID_PACKAGE_DIR}/assets/data/patterns"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${INTON_DATA_DIR}/test"
+            "${INTON_ANDROID_PACKAGE_DIR}/assets/data/test"
+        COMMENT "Copying ${INTON_BASE} settings.ini and data/ to APK assets"
+        DEPENDS "${CMAKE_SOURCE_DIR}/.env"
+            "${INTON_SETTINGS_FILE}"
     )
 else()
     target_link_libraries(appinton-trainer-2
@@ -326,12 +357,19 @@ else()
     # available next to the built executable. This runs at build time.
     add_custom_target(copy_runtime_resources ALL
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_SOURCE_DIR}/settings.ini"
+            "${INTON_SETTINGS_FILE}"
             "${CMAKE_BINARY_DIR}/settings.ini"
+        COMMAND ${CMAKE_COMMAND} -E rm -rf
+            "${CMAKE_BINARY_DIR}/data/patterns"
         COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_SOURCE_DIR}/data"
-            "${CMAKE_BINARY_DIR}/data"
-        COMMENT "Copying settings.ini and data/ to build directory"
+            "${INTON_PATTERNS_DIR}"
+            "${CMAKE_BINARY_DIR}/data/patterns"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${INTON_DATA_DIR}/test"
+            "${CMAKE_BINARY_DIR}/data/test"
+        COMMENT "Copying ${INTON_BASE} settings.ini and data/ to build directory"
+        DEPENDS "${CMAKE_SOURCE_DIR}/.env"
+            "${INTON_SETTINGS_FILE}"
     )
 endif()
 
@@ -343,8 +381,12 @@ install(TARGETS appinton-trainer-2
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-install(FILES packaging/by.intontrainer.IntonTrainer2.desktop
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/packaging/by.intontrainer.IntonTrainer2.desktop.in"
+    "${CMAKE_BINARY_DIR}/by.intontrainer.IntonTrainer2.desktop"
+    @ONLY)
+install(FILES "${CMAKE_BINARY_DIR}/by.intontrainer.IntonTrainer2.desktop"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(DIRECTORY res/icons/hicolor/
+install(DIRECTORY "${INTON_HICOLOR_DIR}/"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor
     FILES_MATCHING PATTERN "*.png")

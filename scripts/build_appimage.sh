@@ -7,16 +7,17 @@
 # recordings in data/patterns.
 #
 # Usage:
-#   ./scripts/build_appimage.sh [release|debug]
+#   ./scripts/build_appimage.sh [zh|en] [release|debug]
 #
-# Defaults: release
+# Defaults: INTON_BASE=zh, release
+# Language base may also be set with INTON_BASE=zh|en.
 #
 # Environment:
 #   QT_ROOT        Qt installation root (default: $HOME/Qt/6.12.0)
 #   QT_LINUX       gcc_64 kit (default: $QT_ROOT/gcc_64)
 #   JOBS           Parallel compile jobs (default: nproc)
 #
-# The packaging tools are downloaded once into build_appimage/tools.
+# The packaging tools are downloaded once into build_appimage_<base>/tools.
 # patchelf is required. A system patchelf is used when it is installed;
 # otherwise the copy bundled inside linuxdeploy is used.
 #
@@ -27,7 +28,7 @@
 # PulseAudio or PipeWire library.
 #
 # Output:
-#   build_appimage/IntonTrainer2-<version>-x86_64.AppImage
+#   build_appimage_<base>/IntonTrainer2-<base>-<version>-x86_64.AppImage
 # =============================================================================
 
 set -euo pipefail
@@ -38,6 +39,8 @@ APP_TARGET="appinton-trainer-2"
 DESKTOP_ID="by.intontrainer.IntonTrainer2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=scripts/inton_base.sh
+source "$SCRIPT_DIR/inton_base.sh"
 
 BUILD_TYPE="release"
 JOBS="${JOBS:-}"
@@ -55,13 +58,13 @@ LINUXDEPLOY_APPIMAGE_URL="https://github.com/linuxdeploy/linuxdeploy-plugin-appi
 
 usage() {
     cat <<EOF
-Usage: ./scripts/build_appimage.sh [release|debug]
+Usage: ./scripts/build_appimage.sh [zh|en] [release|debug]
 
 Builds an x86_64 AppImage with Qt, QML modules, the FFmpeg multimedia
 plugin, the OpenMP runtime, settings.ini, and reference recordings.
 
 Output:
-  build_appimage/IntonTrainer2-<version>-x86_64.AppImage
+  build_appimage_<base>/IntonTrainer2-<base>-<version>-x86_64.AppImage
 
 See the header of scripts/build_appimage.sh for environment variables.
 EOF
@@ -102,15 +105,11 @@ check_sources() {
         die "3rdparty/SPTK is missing. Clone it as described in README.md."
     [[ -f "$PROJECT_ROOT/3rdparty/alglib-cpp/src/ap.cpp" ]] || \
         die "3rdparty/alglib-cpp is missing. Unpack ALGLIB as described in README.md."
-    [[ -f "$PROJECT_ROOT/settings.ini" ]] || die "settings.ini is missing from the project root"
-    local wavs
-    wavs="$(find "$PROJECT_ROOT/data/patterns" -iname '*.wav' -type f 2>/dev/null | wc -l | tr -d ' ')"
-    [[ "${wavs:-0}" -gt 0 ]] || \
-        die "data/patterns has no WAV templates. Place the reference recordings there before packaging."
-    [[ -f "$PROJECT_ROOT/packaging/$DESKTOP_ID.desktop" ]] || \
-        die "packaging/$DESKTOP_ID.desktop is missing"
-    [[ -f "$PROJECT_ROOT/res/icons/hicolor/256x256/apps/$DESKTOP_ID.png" ]] || \
-        die "res/icons/hicolor/256x256/apps/$DESKTOP_ID.png is missing"
+    inton_base_require_files
+    [[ -f "$PROJECT_ROOT/packaging/$DESKTOP_ID.desktop.in" ]] || \
+        die "packaging/$DESKTOP_ID.desktop.in is missing"
+    [[ -f "$INTON_ICONS/hicolor/256x256/apps/$DESKTOP_ID.png" ]] || \
+        die "$INTON_ICONS/hicolor/256x256/apps/$DESKTOP_ID.png is missing"
     read_version
 }
 
@@ -128,6 +127,7 @@ configure_and_build() {
         -DCMAKE_INSTALL_PREFIX=/usr
         -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON
         -DSPTK_INSTALL=OFF
+        -DINTON_BASE="$INTON_BASE"
     )
     if command -v ninja >/dev/null 2>&1; then
         cmake_args+=(-G Ninja)
@@ -156,7 +156,7 @@ stage_appdir() {
     [[ -x "$APPDIR/usr/bin/$APP_TARGET" ]] || \
         die "Installed binary not found at $APPDIR/usr/bin/$APP_TARGET"
 
-    install -m 644 "$PROJECT_ROOT/settings.ini" "$APPDIR/usr/bin/settings.ini"
+    install -m 644 "$INTON_SETTINGS" "$APPDIR/usr/bin/settings.ini"
     copy_bundled_data "$APPDIR/usr/bin"
 
     local found=0
@@ -224,7 +224,7 @@ run_linuxdeploy() {
         --appdir "$APPDIR"
         --executable "$APPDIR/usr/bin/$APP_TARGET"
         --desktop-file "$APPDIR/usr/share/applications/$DESKTOP_ID.desktop"
-        --icon-file "$PROJECT_ROOT/res/icons/hicolor/256x256/apps/$DESKTOP_ID.png"
+        --icon-file "$INTON_ICONS/hicolor/256x256/apps/$DESKTOP_ID.png"
         --custom-apprun "$PROJECT_ROOT/packaging/AppRun"
         --exclude-library 'libpulse.so.0'
         --plugin qt
@@ -282,10 +282,10 @@ copy_bundled_data() {
     local dest="$1"
     local wavs
     mkdir -p "$dest/data/records" "$dest/data/patterns"
-    cp -a "$PROJECT_ROOT/data/patterns/." "$dest/data/patterns/"
-    if [[ -d "$PROJECT_ROOT/data/test" ]]; then
+    cp -a "$INTON_PATTERNS/." "$dest/data/patterns/"
+    if [[ -d "$INTON_DATA/test" ]]; then
         mkdir -p "$dest/data/test"
-        cp -a "$PROJECT_ROOT/data/test/." "$dest/data/test/"
+        cp -a "$INTON_DATA/test/." "$dest/data/test/"
     fi
     wavs="$(find "$dest/data/patterns" -iname '*.wav' -type f | wc -l | tr -d ' ')"
     [[ "${wavs:-0}" -gt 0 ]] || die "No reference WAV files were copied into the package"
@@ -360,7 +360,7 @@ package_appimage() {
     produced="$(find "$OUT_DIR" -maxdepth 1 -name '*.AppImage' -newer "$marker" -print -quit)"
     [[ -n "$produced" ]] || die "linuxdeploy did not write an AppImage"
 
-    FINAL_IMAGE="$OUT_DIR/IntonTrainer2-${VERSION}-x86_64.AppImage"
+    FINAL_IMAGE="$OUT_DIR/IntonTrainer2-${INTON_BASE}-${VERSION}-x86_64.AppImage"
     if [[ "$produced" != "$FINAL_IMAGE" ]]; then
         mv -f "$produced" "$FINAL_IMAGE"
     fi
@@ -368,6 +368,13 @@ package_appimage() {
 }
 
 main() {
+    INTON_BASE_ARG=""
+    if [[ "${1:-}" == "zh" || "${1:-}" == "en" ]]; then
+        INTON_BASE_ARG="$1"
+        shift
+    fi
+    inton_base_resolve
+
     case "${1:-release}" in
         release|debug) BUILD_TYPE="$1" ;;
         -h|--help|help) usage; exit 0 ;;
@@ -377,7 +384,7 @@ main() {
             ;;
     esac
 
-    OUT_DIR="$PROJECT_ROOT/build_appimage"
+    OUT_DIR="$PROJECT_ROOT/build_appimage_${INTON_BASE}"
     mkdir -p "$OUT_DIR"
 
     check_host

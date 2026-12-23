@@ -43,6 +43,7 @@ Thumbs.db
 *.pro.user*
 *.qbs.user*
 CMakeLists.txt.user*
+.env
 
 # xemacs temporary files
 *.flc
@@ -89,7 +90,10 @@ application.log
 .*/
 stories/
 build_appimage/
+build_appimage_*/
+build_windows_*/
 data/
+bases/*/data/
 android/assets/
 *.log
 docs/*.docx

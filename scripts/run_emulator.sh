@@ -16,12 +16,14 @@ set -euo pipefail
 usage() {
     cat <<'EOF'
 Usage:
-  ./scripts/run_emulator.sh [avd_name]
+  ./scripts/run_emulator.sh [zh|en] [avd_name]
   ./scripts/run_emulator.sh --tablet 7|10
   ./scripts/run_emulator.sh --gesture
   ./scripts/run_emulator.sh --screenshot [name]
   ./scripts/run_emulator.sh --logcat
   ./scripts/run_emulator.sh --help
+
+Language base defaults to INTON_BASE=zh.
 
 Tablet AVDs match Google Play listing slots (7-inch and 10-inch). They are
 created on first use from the local x86_64 Google APIs system image:
@@ -37,7 +39,7 @@ to reproduce Pixel 5a-style SafeArea overlap. Pixel7a_x86_64 stays on
 The app is portrait-locked; tablet screenshots are captured in portrait.
 
 After a tablet is running, navigate to a screen and capture a PNG under
-packaging/google-play/screenshots/{phone,tablet7,tablet10}/:
+bases/<zh|en>/packaging/google-play/screenshots/{phone,tablet7,tablet10}/:
 
   ./scripts/run_emulator.sh --screenshot home
   ./scripts/run_emulator.sh --screenshot categories
@@ -59,7 +61,7 @@ EMULATOR_CMD="$ANDROID_SDK/emulator/emulator"
 ADB_CMD="$ANDROID_SDK/platform-tools/adb"
 AVDMANAGER_CMD="$ANDROID_SDK/cmdline-tools/latest/bin/avdmanager"
 
-ANDROID_PACKAGE="${ANDROID_PACKAGE:-by.intoncore.intontrainer2.zh}"
+# ANDROID_PACKAGE is resolved after INTON_BASE (see below).
 BOOT_TIMEOUT_SEC="${BOOT_TIMEOUT_SEC:-120}"
 
 TABLET7_AVD="${TABLET7_AVD:-PlayTablet7_x86_64}"
@@ -75,7 +77,9 @@ GESTURE_WM_SIZE="1080x2400"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-SCREENSHOT_ROOT="$PROJECT_ROOT/packaging/google-play/screenshots"
+# shellcheck source=scripts/inton_base.sh
+source "$SCRIPT_DIR/inton_base.sh"
+INTON_BASE_ARG=""
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -437,6 +441,8 @@ capture_screenshot() {
 find_apk() {
     local build_dir path
     for build_dir in \
+        "$PROJECT_ROOT/build_android_${INTON_BASE}_x86_64" \
+        "$PROJECT_ROOT/build_android_${INTON_BASE}_arm64-v8a" \
         "$PROJECT_ROOT/build_android_x86_64" \
         "$PROJECT_ROOT/build_android_arm64-v8a"; do
         for path in \
@@ -469,6 +475,10 @@ while [[ $# -gt 0 ]]; do
         -h|--help)
             usage
             exit 0
+            ;;
+        zh|en)
+            INTON_BASE_ARG="$1"
+            shift
             ;;
         --logcat)
             LOGCAT_ONLY=1
@@ -525,6 +535,10 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+inton_base_resolve
+ANDROID_PACKAGE="${ANDROID_PACKAGE:-$INTON_PACKAGE}"
+SCREENSHOT_ROOT="$INTON_PACKAGING/screenshots"
+
 # ---------------------------------------------------------------------------
 # Pre-flight
 # ---------------------------------------------------------------------------
@@ -537,7 +551,7 @@ for cmd in "$EMULATOR_CMD" "$ADB_CMD"; do
 done
 
 if [[ "$LOGCAT_ONLY" -eq 1 ]]; then
-    LOGCAT_LOG="$PROJECT_ROOT/build_android_arm64-v8a/logcat.log"
+    LOGCAT_LOG="$PROJECT_ROOT/build_android_${INTON_BASE}_arm64-v8a/logcat.log"
     echo "Clearing and capturing logcat to: $LOGCAT_LOG"
     "$ADB_CMD" logcat -c 2>/dev/null || true
     "$ADB_CMD" logcat -v time | tee "$LOGCAT_LOG"
@@ -599,7 +613,7 @@ fi
 echo "Found APK: $APK_PATH"
 BUILD_DIR="$PROJECT_ROOT/$(echo "$APK_PATH" | sed -n 's|.*/\(build_android_[^/]*\)/.*|\1|p')"
 if [[ -z "$BUILD_DIR" || "$BUILD_DIR" == "$PROJECT_ROOT/" ]]; then
-    BUILD_DIR="$PROJECT_ROOT/build_android_x86_64"
+    BUILD_DIR="$PROJECT_ROOT/build_android_${INTON_BASE}_x86_64"
 fi
 
 # ---------------------------------------------------------------------------
@@ -704,7 +718,7 @@ if [[ -n "$TABLET_SIZE" ]]; then
     echo "  ./scripts/run_emulator.sh --screenshot training"
     echo "  ./scripts/run_emulator.sh --screenshot training_result"
     echo "  ./scripts/run_emulator.sh --screenshot settings"
-    echo "Files go to packaging/google-play/screenshots/tablet${TABLET_SIZE}/"
+    echo "Files go to bases/${INTON_BASE}/packaging/google-play/screenshots/tablet${TABLET_SIZE}/"
 fi
 
 if uses_gesture_nav "${SELECTED_AVD:-}"; then

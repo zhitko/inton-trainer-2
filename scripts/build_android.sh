@@ -3,9 +3,10 @@
 # build_android.sh — Build Intonation Trainer 2 APK + Android App Bundle (.aab)
 #
 # Usage:
-#   ./scripts/build_android.sh [arm64-v8a|armeabi-v7a|x86_64|all]  [debug|release]
+#   ./scripts/build_android.sh [zh|en] [arm64-v8a|armeabi-v7a|x86_64|all] [debug|release]
 #
-# Defaults: ABI=arm64-v8a, BUILD_TYPE=release
+# Defaults: INTON_BASE=zh, ABI=arm64-v8a, BUILD_TYPE=release
+# Language base may also be set with INTON_BASE=zh|en.
 #
 # Signing (optional; required for a Play-uploadable AAB):
 #   QT_ANDROID_KEYSTORE_PATH, QT_ANDROID_KEYSTORE_ALIAS,
@@ -28,6 +29,15 @@ JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=scripts/inton_base.sh
+source "$SCRIPT_DIR/inton_base.sh"
+
+INTON_BASE_ARG=""
+if [[ "${1:-}" == "zh" || "${1:-}" == "en" ]]; then
+    INTON_BASE_ARG="$1"
+    shift
+fi
+inton_base_resolve
 
 TARGET_ABI="${1:-arm64-v8a}"   # arm64-v8a | armeabi-v7a | x86_64 | all
 BUILD_TYPE="${2:-release}"      # debug | release
@@ -90,10 +100,11 @@ build_abi() {
         exit 1
     fi
 
-    local BUILD_DIR="$PROJECT_ROOT/build_android_${CMAKE_ABI}"
+    local BUILD_DIR="$PROJECT_ROOT/build_android_${INTON_BASE}_${CMAKE_ABI}"
     echo ""
     echo "============================================================"
     echo "  Building ABI: $CMAKE_ABI"
+    echo "  Base: $INTON_BASE ($INTON_APP_NAME)"
     echo "  Qt:  $QT_ANDROID_DIR"
     echo "  NDK: $ANDROID_NDK"
     echo "  Build dir: $BUILD_DIR"
@@ -115,6 +126,7 @@ build_abi() {
         -DQT_HOST_PATH_CMAKE_DIR="$QT_ROOT/gcc_64/lib/cmake" \
         -DCMAKE_BUILD_TYPE="$(tr '[:lower:]' '[:upper:]' <<< ${BUILD_TYPE:0:1})${BUILD_TYPE:1}" \
         -DANDROID_SDK_ROOT="$ANDROID_SDK" \
+        -DINTON_BASE="$INTON_BASE" \
         "${SIGN_CMAKE_ARGS[@]}"
 
     cmake --build "$BUILD_DIR" --target appinton-trainer-2 -- -j"$(nproc)"
@@ -132,9 +144,12 @@ export ANDROID_HOME="$ANDROID_SDK"
 # Gradle picks up the JDK via GRADLE_OPTS (Qt 6.12 requires JDK 21).
 export GRADLE_OPTS="-Dorg.gradle.java.home=${JAVA_HOME}"
 
+inton_base_require_files
+
 echo "Android SDK:   $ANDROID_SDK"
 echo "Android NDK:   $ANDROID_NDK"
 echo "Java home:     $JAVA_HOME"
+echo "Language base: $INTON_BASE ($INTON_PACKAGE)"
 echo "Build type:    $BUILD_TYPE"
 echo "Target ABI(s): $TARGET_ABI"
 echo ""
@@ -170,7 +185,7 @@ if [[ "$TARGET_ABI" == "all" ]]; then
 elif [[ "$TARGET_ABI" == "armv7" ]]; then
     MAIN_ABI="armeabi-v7a"
 fi
-BUILD_DIR="$PROJECT_ROOT/build_android_${MAIN_ABI}"
+BUILD_DIR="$PROJECT_ROOT/build_android_${INTON_BASE}_${MAIN_ABI}"
 
 cmake --build "$BUILD_DIR" --target apk -- -j"$(nproc)"
 cmake --build "$BUILD_DIR" --target aab -- -j"$(nproc)"
