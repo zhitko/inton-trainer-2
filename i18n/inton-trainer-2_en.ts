@@ -32,37 +32,57 @@
 <context>
     <name>HomePage</name>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="89"/>
+        <location filename="../ui/pages/HomePage.qml" line="13"/>
+        <source>Home</source>
+        <translation type="unfinished">Home</translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/HomePage.qml" line="165"/>
         <source>Inton@Trainer 2.0</source>
         <translation>Inton@Trainer 2.0</translation>
     </message>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="100"/>
+        <location filename="../ui/pages/HomePage.qml" line="175"/>
         <source>Master Your Intonation</source>
         <translation>Master Your Intonation</translation>
     </message>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="150"/>
+        <location filename="../ui/pages/HomePage.qml" line="184"/>
         <source>Start Training</source>
         <translation>Start Training</translation>
     </message>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="202"/>
+        <location filename="../ui/pages/HomePage.qml" line="196"/>
+        <source>Your practice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/HomePage.qml" line="227"/>
         <source>Mastered Files:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="210"/>
+        <location filename="../ui/pages/HomePage.qml" line="239"/>
         <source>Files Trained:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="235"/>
+        <location filename="../ui/pages/HomePage.qml" line="295"/>
         <source>Completion</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/HomePage.qml" line="194"/>
+        <location filename="../ui/pages/HomePage.qml" line="304"/>
+        <source>Explore reference samples, one pattern at a time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/HomePage.qml" line="313"/>
+        <source>Open patterns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/HomePage.qml" line="217"/>
         <source>Avg Accuracy:</source>
         <translation>Avg Accuracy:</translation>
     </message>
@@ -137,37 +157,37 @@
 <context>
     <name>ListItem</name>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="51"/>
-        <source>Progress</source>
-        <translation></translation>
+        <location filename="../ui/components/ListItem.qml" line="44"/>
+        <source>%1 of %2 files practiced</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="58"/>
+        <location filename="../ui/components/ListItem.qml" line="51"/>
         <source>Excellent</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="60"/>
+        <location filename="../ui/components/ListItem.qml" line="53"/>
         <source>Good</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="62"/>
+        <location filename="../ui/components/ListItem.qml" line="55"/>
         <source>Medium</source>
         <translation>Medium</translation>
     </message>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="64"/>
+        <location filename="../ui/components/ListItem.qml" line="57"/>
         <source>Bad</source>
         <translation>Bad</translation>
     </message>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="66"/>
+        <location filename="../ui/components/ListItem.qml" line="59"/>
         <source>Failure</source>
         <translation>Failure</translation>
     </message>
     <message>
-        <location filename="../ui/components/ListItem.qml" line="68"/>
+        <location filename="../ui/components/ListItem.qml" line="61"/>
         <source>Not practiced yet</source>
         <translation></translation>
     </message>
@@ -179,68 +199,87 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../ui/Main.qml" line="16"/>
-        <location filename="../ui/Main.qml" line="138"/>
-        <location filename="../ui/Main.qml" line="379"/>
+        <location filename="../ui/Main.qml" line="17"/>
+        <location filename="../ui/Main.qml" line="325"/>
+        <location filename="../ui/Main.qml" line="487"/>
         <source>Inton Trainer</source>
         <translation>Inton Trainer</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="220"/>
-        <location filename="../ui/Main.qml" line="391"/>
-        <location filename="../ui/Main.qml" line="453"/>
+        <location filename="../ui/Main.qml" line="109"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="266"/>
-        <location filename="../ui/Main.qml" line="490"/>
+        <location filename="../ui/Main.qml" line="336"/>
+        <location filename="../ui/Main.qml" line="515"/>
         <source>Advanced</source>
         <translation>Advanced</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="403"/>
+        <location filename="../ui/Main.qml" line="111"/>
         <source>My Records</source>
         <translation>My Records</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="299"/>
-        <location filename="../ui/Main.qml" line="307"/>
-        <location filename="../ui/Main.qml" line="312"/>
-        <location filename="../ui/Main.qml" line="315"/>
-        <location filename="../ui/Main.qml" line="316"/>
-        <location filename="../ui/Main.qml" line="323"/>
-        <location filename="../ui/Main.qml" line="409"/>
+        <location filename="../ui/Main.qml" line="112"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="397"/>
+        <location filename="../ui/Main.qml" line="110"/>
         <source>Patterns</source>
         <translation>Patterns</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="415"/>
+        <location filename="../ui/Main.qml" line="210"/>
+        <location filename="../ui/Main.qml" line="318"/>
+        <source>Menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="256"/>
+        <location filename="../ui/Main.qml" line="384"/>
+        <source>Open</source>
+        <translation type="unfinished">Open</translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="272"/>
+        <source>Light theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="272"/>
+        <source>Dark theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="310"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/Main.qml" line="531"/>
         <source>User Guide</source>
         <translation>User Guide</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="421"/>
+        <location filename="../ui/Main.qml" line="537"/>
         <source>Privacy Policy</source>
         <translation>Privacy Policy</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="427"/>
+        <location filename="../ui/Main.qml" line="543"/>
         <source>Open-source licences</source>
         <translation>Open-source licences</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="530"/>
+        <location filename="../ui/Main.qml" line="573"/>
         <source>Dark Mode</source>
         <translation>Dark Mode</translation>
     </message>
     <message>
-        <location filename="../ui/Main.qml" line="548"/>
+        <location filename="../ui/Main.qml" line="494"/>
         <source>Version %1</source>
         <translation>Version %1</translation>
     </message>
@@ -256,6 +295,19 @@
         <location filename="../ui/components/PlayButton.qml" line="28"/>
         <source>Play</source>
         <translation>Play</translation>
+    </message>
+</context>
+<context>
+    <name>PrivacyPolicyPage</name>
+    <message>
+        <location filename="../ui/pages/PrivacyPolicyPage.qml" line="11"/>
+        <source>Privacy Policy</source>
+        <translation>Privacy Policy</translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/PrivacyPolicyPage.qml" line="29"/>
+        <source>Unable to load the privacy policy.</source>
+        <translation>Unable to load the privacy policy.</translation>
     </message>
 </context>
 <context>
@@ -315,32 +367,32 @@
         <translation>Records</translation>
     </message>
     <message>
-        <location filename="../ui/pages/RecordsPage.qml" line="120"/>
+        <location filename="../ui/pages/RecordsPage.qml" line="121"/>
         <source>Delete All Records</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/RecordsPage.qml" line="121"/>
+        <location filename="../ui/pages/RecordsPage.qml" line="122"/>
         <source>Are you sure you want to delete all records?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/RecordsPage.qml" line="122"/>
+        <location filename="../ui/pages/RecordsPage.qml" line="123"/>
         <source>Yes</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../ui/pages/RecordsPage.qml" line="123"/>
+        <location filename="../ui/pages/RecordsPage.qml" line="124"/>
         <source>No</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../ui/pages/RecordsPage.qml" line="152"/>
+        <location filename="../ui/pages/RecordsPage.qml" line="153"/>
         <source>Delete All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/RecordsPage.qml" line="224"/>
+        <location filename="../ui/pages/RecordsPage.qml" line="225"/>
         <source>No records found</source>
         <translation></translation>
     </message>
@@ -348,7 +400,7 @@
 <context>
     <name>SearchBar</name>
     <message>
-        <location filename="../ui/components/SearchBar.qml" line="46"/>
+        <location filename="../ui/components/SearchBar.qml" line="39"/>
         <source>Search</source>
         <translation>Search</translation>
     </message>
@@ -361,104 +413,104 @@
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="101"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="92"/>
         <source>General</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="115"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="106"/>
         <source>Language</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="127"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="118"/>
         <source>Language Title</source>
         <translation>Language Title</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="141"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="132"/>
         <source>Theme</source>
         <translation>Theme</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="149"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="140"/>
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="153"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="144"/>
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="157"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="148"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="176"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="167"/>
         <source>Primary Color</source>
         <translation>Primary Color</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="184"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="175"/>
         <source>Blue</source>
         <translation>Blue</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="188"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="179"/>
         <source>Green</source>
         <translation>Green</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="192"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="183"/>
         <source>Purple</source>
         <translation>Purple</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="196"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="187"/>
         <source>Orange</source>
         <translation>Orange</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="200"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="191"/>
         <source>Red</source>
         <translation>Red</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="204"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="195"/>
         <source>Stainless Steel</source>
         <translation>Stainless Steel</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="223"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="214"/>
         <source>Show Navigation Menu</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="350"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="341"/>
         <source>Auto Stop Recording</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="406"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="397"/>
         <source>Silence Duration (ms)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="468"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="610"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="459"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="601"/>
         <source>Calibrate</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="259"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1790"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="250"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1781"/>
         <source>Delete user data</source>
         <translation>Delete user data</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="233"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="224"/>
         <source>Font Size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -467,481 +519,481 @@
         <translation type="vanished">Open-source licences</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="289"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="280"/>
         <source>Automated Recording (VAD)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="303"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="294"/>
         <source>Enable &quot;Guided&quot; training mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="316"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="307"/>
         <source>Listen Window Timeout (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="333"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="324"/>
         <source>Post-Playback Delay (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="362"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="353"/>
         <source>Autocalibrate before recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="373"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="364"/>
         <source>VAD Method</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="379"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="370"/>
         <source>Energy</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="379"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="370"/>
         <source>Autocorrelation</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="379"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="370"/>
         <source>Hybrid AND</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="379"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="370"/>
         <source>Hybrid OR</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="389"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="380"/>
         <source>Calibration Duration (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="423"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="414"/>
         <source>Minimum Record Length (%)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="441"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="432"/>
         <source>Energy Threshold (Pe)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="474"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="616"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="465"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="607"/>
         <source>Measure background noise for 2 seconds to set optimal threshold</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="505"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="496"/>
         <source>Autocorr. Threshold</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="531"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="522"/>
         <source>Autocorr. Threshold K:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="557"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="548"/>
         <source>Autocorr Min F0 (Hz)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="583"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="574"/>
         <source>Autocorr Max F0 (Hz)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="647"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="638"/>
         <source>Show A(n)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="659"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="650"/>
         <source>Show U(n)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="671"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="662"/>
         <source>Show V(n)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="683"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="674"/>
         <source>Show Corr.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="695"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="686"/>
         <source>Play a beep to start recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="705"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="696"/>
         <source>Before freq (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="719"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="710"/>
         <source>Before duration (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="734"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="725"/>
         <source>Before amplitude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="748"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="739"/>
         <source>Play the ready beep signal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="816"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="807"/>
         <source>After amplitude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="849"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="840"/>
         <source>Pitch</source>
         <translation>Pitch</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="863"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="854"/>
         <source>Show F0</source>
         <translation>Show F0</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="873"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="864"/>
         <source>Show Processed Pitch (F0)</source>
         <translation>Show Processed Pitch (F0)</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="883"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="874"/>
         <source>Show Log Pitch (LOG_F0)</source>
         <translation>Show Log Pitch (LOG_F0)</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="893"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="884"/>
         <source>Use Only N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="903"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="894"/>
         <source>Algorithm</source>
         <translation>Algorithm</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="915"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="906"/>
         <source>Frame Shift (ms)</source>
         <translation>Frame Shift (ms)</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="927"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="918"/>
         <source>Sample Rate (Hz)</source>
         <translation>Sample Rate (Hz)</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="939"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="930"/>
         <source>Min F0 (Hz)</source>
         <translation>Min F0 (Hz)</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="951"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="942"/>
         <source>Max F0 (Hz)</source>
         <translation>Max F0 (Hz)</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="963"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="954"/>
         <source>Voicing Threshold</source>
         <translation>Voicing Threshold</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="975"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="966"/>
         <source>Pitch Normalization</source>
         <translation>Pitch Normalization</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="987"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="978"/>
         <source>Pitch Interpolation</source>
         <translation>Pitch Interpolation</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="999"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="990"/>
         <source>Pitch Smoothing</source>
         <translation>Pitch Smoothing</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1011"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1087"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1192"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1327"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1002"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1078"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1183"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1318"/>
         <source>Smoothing Window Size</source>
         <translation>Smoothing Window Size</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1026"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1207"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1342"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1017"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1198"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1333"/>
         <source>Gaussian Sigma</source>
         <translation>Gaussian Sigma</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1040"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1221"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1031"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1212"/>
         <source>Spline Penalty</source>
         <translation>Spline Penalty</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1073"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1064"/>
         <source>Pitch Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1100"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1091"/>
         <source>Moving Average Size</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1113"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1104"/>
         <source>Transform to Binary</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1123"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1114"/>
         <source>Binary Threshold</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1156"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1147"/>
         <source>UMP</source>
         <translation>UMP</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1170"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1161"/>
         <source>Show UMP</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1255"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1246"/>
         <source>Amplitude</source>
         <translation>Amplitude</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1269"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1260"/>
         <source>Show Amplitude</source>
         <translation>Show Amplitude</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1279"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1270"/>
         <source>Show Amplitude Derivative</source>
         <translation>Show Amplitude Derivative</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1289"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1280"/>
         <source>Window</source>
         <translation>Window</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1302"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1293"/>
         <source>Shift</source>
         <translation>Shift</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1513"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1504"/>
         <source>Fixed start/end</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1540"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1531"/>
         <source>DTW Distance Limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1564"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1588"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1612"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1636"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1660"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1684"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1708"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1731"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1752"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1773"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1555"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1579"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1603"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1627"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1651"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1675"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1699"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1722"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1743"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1764"/>
         <source>Coeff.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1180"/>
-        <location filename="../ui/pages/SettingsPage.qml" line="1315"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1171"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1306"/>
         <source>Smoothing</source>
         <translation>Smoothing</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="72"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="63"/>
         <source>Advanced</source>
         <translation type="unfinished">Advanced</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="241"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="232"/>
         <source>Small</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="242"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="233"/>
         <source>Normal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="243"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="234"/>
         <source>Big</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="758"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="749"/>
         <source>After freq 1 (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="772"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="763"/>
         <source>After dur 1 (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="787"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="778"/>
         <source>After freq 2 (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="801"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="792"/>
         <source>After dur 2 (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1375"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1366"/>
         <source>Spectrum</source>
         <translation>Spectrum</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1389"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1380"/>
         <source>Show Spectrum</source>
         <translation>Show Spectrum</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1399"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1390"/>
         <source>Show Cepstrum</source>
         <translation>Show Cepstrum</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1409"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1400"/>
         <source>FFT Length</source>
         <translation>FFT Length</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1421"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1412"/>
         <source>F0 Refinement</source>
         <translation>F0 Refinement</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1431"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1422"/>
         <source>Use Log Scale</source>
         <translation>Use Log Scale</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1441"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1432"/>
         <source>Color Scheme</source>
         <translation>Color Scheme</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1453"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1444"/>
         <source>Cepstrum Order</source>
         <translation>Cepstrum Order</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1485"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1476"/>
         <source>DP Calculation</source>
         <translation>DP Calculation</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1500"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1491"/>
         <source>Show DTW Distances</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1526"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1517"/>
         <source>Use Pitch Log as Mask</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1555"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1546"/>
         <source>Use Pitch</source>
         <translation>Use Pitch</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1579"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1570"/>
         <source>Use Pitch Derivative</source>
         <translation>Use Pitch Derivative</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1603"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1594"/>
         <source>Use Pitch Log</source>
         <translation>Use Pitch Log</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1627"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1618"/>
         <source>Use Amplitude</source>
         <translation>Use Amplitude</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1651"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1642"/>
         <source>Use Amp Derivative</source>
         <translation>Use Amp Derivative</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1675"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1666"/>
         <source>Use Spectrum</source>
         <translation>Use Spectrum</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1699"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1690"/>
         <source>Use Cepstrum</source>
         <translation>Use Cepstrum</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1723"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1714"/>
         <source>Match Coefficient</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1744"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1735"/>
         <source>Insertion Coefficient</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1765"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1756"/>
         <source>Deletion Coefficient</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1798"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1789"/>
         <source>This action will permanently delete all user statistics and user records.
 This cannot be undone. Are you sure?</source>
         <translation>This action will permanently delete all user statistics and user records.
 This cannot be undone. Are you sure?</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1810"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1801"/>
         <source>Yes</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../ui/pages/SettingsPage.qml" line="1815"/>
+        <location filename="../ui/pages/SettingsPage.qml" line="1806"/>
         <source>No</source>
         <translation>No</translation>
     </message>
@@ -959,9 +1011,8 @@ Check analysis settings (e.g. increase FFT length).</translation>
 <context>
     <name>StartTrainingButton</name>
     <message>
-        <location filename="../ui/components/StartTrainingButton.qml" line="158"/>
         <source>Start Training</source>
-        <translation>Start Training</translation>
+        <translation type="vanished">Start Training</translation>
     </message>
 </context>
 <context>
@@ -972,50 +1023,88 @@ Check analysis settings (e.g. increase FFT length).</translation>
         <translation type="unfinished">Reference samples</translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="101"/>
+        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="78"/>
+        <source>What will you practice today?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="86"/>
+        <source>Choose a reference sample to begin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="95"/>
+        <source>Search categories</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="130"/>
         <source>No categories found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="130"/>
+        <source>No categories match your search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/TemplateCategoriesPage.qml" line="165"/>
+        <source>Choose a category to see its files</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>TemplateFilesPage</name>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="43"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="60"/>
         <source>Root</source>
         <translation type="unfinished"></translation>
     </message>
+    <message numerus="yes">
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="149"/>
+        <source>%n file(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="115"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="157"/>
+        <source>Search files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="175"/>
         <source>All files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="124"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="176"/>
         <source>New</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="142"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="178"/>
         <source>Mastered</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="133"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="177"/>
         <source>Improve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="302"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="321"/>
         <source>No files found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="304"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="323"/>
         <source>No files match your search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TemplateFilesPage.qml" line="306"/>
+        <location filename="../ui/pages/TemplateFilesPage.qml" line="325"/>
         <source>No files match the current filter</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1174,90 +1263,87 @@ Check analysis settings (e.g. increase FFT length).</translation>
         <translation type="vanished">Shape Similarity</translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="853"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="927"/>
         <source>Similarity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1020"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="995"/>
         <source>Play
 Reference</source>
         <translation>Play
 Reference</translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1169"/>
-        <location filename="../ui/pages/TrainingPage.qml" line="1173"/>
-        <location filename="../ui/pages/TrainingPage.qml" line="1176"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1218"/>
         <source>Playing...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1171"/>
-        <location filename="../ui/pages/TrainingPage.qml" line="1177"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1220"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1225"/>
         <source>Listening...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1172"/>
-        <location filename="../ui/pages/TrainingPage.qml" line="1177"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1221"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1225"/>
         <source>Processing...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1166"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1215"/>
         <source>Paused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1170"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1219"/>
         <source>Get ready...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1252"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1213"/>
         <source>Listen carefully</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1251"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1207"/>
         <source>Press Continue to continue recording.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1255"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1209"/>
         <source>No speech detected — press to try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1256"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1210"/>
         <source>Press to start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1293"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1269"/>
         <source>Listen to
 Yours</source>
         <translation>Listen to
 Yours</translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1317"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1300"/>
         <source>Pause</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1317"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1300"/>
         <source>Continue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1390"/>
         <source>Open Test File</source>
-        <translation>Open Test File</translation>
+        <translation type="vanished">Open Test File</translation>
     </message>
     <message>
-        <location filename="../ui/pages/TrainingPage.qml" line="1457"/>
+        <location filename="../ui/pages/TrainingPage.qml" line="1346"/>
         <source>Open test file</source>
         <translation>Open test file</translation>
     </message>
@@ -1267,27 +1353,14 @@ Yours</translation>
     </message>
 </context>
 <context>
-    <name>PrivacyPolicyPage</name>
-    <message>
-        <location filename="../ui/pages/PrivacyPolicyPage.qml" line="12"/>
-        <source>Privacy Policy</source>
-        <translation>Privacy Policy</translation>
-    </message>
-    <message>
-        <location filename="../ui/pages/PrivacyPolicyPage.qml" line="30"/>
-        <source>Unable to load the privacy policy.</source>
-        <translation>Unable to load the privacy policy.</translation>
-    </message>
-</context>
-<context>
     <name>UserGuidePage</name>
     <message>
-        <location filename="../ui/pages/UserGuidePage.qml" line="12"/>
+        <location filename="../ui/pages/UserGuidePage.qml" line="11"/>
         <source>User Guide</source>
         <translation>User Guide</translation>
     </message>
     <message>
-        <location filename="../ui/pages/UserGuidePage.qml" line="30"/>
+        <location filename="../ui/pages/UserGuidePage.qml" line="29"/>
         <source>Unable to load the user guide.</source>
         <translation>Unable to load the user guide.</translation>
     </message>
@@ -1295,12 +1368,12 @@ Yours</translation>
 <context>
     <name>VadCalibrationDialog</name>
     <message>
-        <location filename="../ui/components/VadCalibrationDialog.qml" line="24"/>
+        <location filename="../ui/components/VadCalibrationDialog.qml" line="35"/>
         <source>VAD Calibration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/components/VadCalibrationDialog.qml" line="60"/>
+        <location filename="../ui/components/VadCalibrationDialog.qml" line="79"/>
         <source>Please stay quiet for %1 seconds so the background noise level can be measured.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -12,6 +12,10 @@ Column {
     property var cuePoints: []
     property bool independentScale: false
     property var datasetColors: []
+    // Per-dataset multipliers of lineWidth and stroke opacities (default 1.0),
+    // so curves can differ by shape as well as by color.
+    property var datasetWidthScales: []
+    property var datasetOpacities: []
     property var cueNLabels: []
     property double lineWidth: 2.5
     property bool showCueLabels: true
@@ -20,6 +24,29 @@ Column {
     property var datasetLabels: []
     property var thresholdValue: null
     property color thresholdColor: Theme.error(Material.theme)
+
+    // Chart ink is the Light theme's, in both themes. The plot itself is a
+    // light panel so the Dark theme chart stays readable and the curves
+    // (and the green nucleus bands) match the Light theme exactly. In Dark
+    // the panel is a slightly softer light tone to reduce glare.
+    readonly property bool darkTheme: Theme.isDark(Material.theme)
+    readonly property color chartPlotBackground: darkTheme ? "#E9ECF4" : "#F9F9FF"
+    // Neutral gray so nucleus bands read the same for every color vision
+    // type and do not compete with the curve hues.
+    readonly property color chartNucleus: "#7A8294"
+    readonly property color chartInk: "#74777F"
+    readonly property real plotRadius: 12
+    // Space above the plot panel. Training keeps this small so the curves
+    // sit close to the result card.
+    property real plotTopPadding: 10
+    property bool showYAxis: true
+    // Shade the area between the first two datasets (e.g. reference vs. user)
+    // so deviations between the curves stand out.
+    property bool fillBetween: false
+    property color fillBetweenColor: Theme.error(Material.theme)
+    property real fillBetweenOpacity: 0.22
+
+    onDarkThemeChanged: canvas.requestPaint()
 
     Canvas {
         id: canvas
@@ -126,8 +153,8 @@ Column {
             }
 
             // Reserve space for Y axis and paddings
-            var leftMargin = 40;
-            var topPadding = 10;
+            var leftMargin = root.showYAxis ? 40 : 0;
+            var topPadding = root.plotTopPadding;
             var bottomPadding = (root.cueNLabels && root.cueNLabels.length > 0) ? 40 : 20;
             var graphWidth = canvas.width - leftMargin;
             var graphHeight = canvas.height - topPadding - bottomPadding;
@@ -141,6 +168,32 @@ Column {
                 return scaledX + leftMargin;
             }
 
+            // Light plot panel in both themes. Cue bands and curves are drawn
+            // on top of this, so their colors no longer depend on the page.
+            var plotRadius = Math.min(root.plotRadius, graphHeight / 4, graphWidth / 4);
+            function plotPath() {
+                ctx.beginPath();
+                ctx.roundedRect(leftMargin, topPadding, graphWidth, graphHeight, plotRadius, plotRadius);
+            }
+            plotPath();
+            ctx.fillStyle = root.chartPlotBackground;
+            ctx.fill();
+
+            // Faint horizontal guides at quarter heights.
+            ctx.save();
+            plotPath();
+            ctx.clip();
+            ctx.strokeStyle = Qt.alpha(root.chartInk, 0.14);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var gi = 1; gi < 4; gi++) {
+                var gy = Math.round(topPadding + graphHeight * gi / 4) + 0.5;
+                ctx.moveTo(leftMargin, gy);
+                ctx.lineTo(leftMargin + graphWidth, gy);
+            }
+            ctx.stroke();
+            ctx.restore();
+
             function scaleY(y, datasetIndex) {
                 // If independentScale is enabled and a datasetIndex is provided,
                 // scale using that dataset's min/max Y range; otherwise use global range.
@@ -153,38 +206,47 @@ Column {
                     if (range === 0)
                         range = 1.0;
                 }
-                // Y is inverted in canvas, so we subtract from height
-                let scaledY = (y - min) / range * graphHeight;
+                // Y is inverted in canvas, so we subtract from height. Curves
+                // keep half of the widest line from the panel edge so thick
+                // lines are not cut off at the extremes.
+                var maxScale = 1.0;
+                for (var si = 0; si < (root.datasetWidthScales ? root.datasetWidthScales.length : 0); si++)
+                    maxScale = Math.max(maxScale, root.datasetWidthScales[si]);
+                var inset = Math.min(root.lineWidth * maxScale / 2 + 1, graphHeight / 4);
+                var h = graphHeight - 2 * inset;
+                let scaledY = (y - min) / range * h;
                 if (scaledY < 0)
-                    return graphHeight + topPadding;
-                if (scaledY > graphHeight)
-                    return topPadding;
-                return graphHeight + topPadding - scaledY;
+                    scaledY = 0;
+                if (scaledY > h)
+                    scaledY = h;
+                return topPadding + inset + h - scaledY;
             }
 
-            // Draw Y axis
-            ctx.strokeStyle = Theme.outline(Material.theme);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(leftMargin, topPadding);
-            ctx.lineTo(leftMargin, canvas.height - bottomPadding);
-            ctx.stroke();
+            if (root.showYAxis) {
+                // Draw Y axis
+                ctx.strokeStyle = root.chartInk;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(leftMargin, topPadding);
+                ctx.lineTo(leftMargin, canvas.height - bottomPadding);
+                ctx.stroke();
 
-            // Draw Y axis marks
-            ctx.beginPath();
-            ctx.moveTo(leftMargin, topPadding);
-            ctx.lineTo(leftMargin - 5, topPadding);
-            ctx.moveTo(leftMargin, canvas.height - bottomPadding);
-            ctx.lineTo(leftMargin - 5, canvas.height - bottomPadding);
-            ctx.stroke();
+                // Draw Y axis marks
+                ctx.beginPath();
+                ctx.moveTo(leftMargin, topPadding);
+                ctx.lineTo(leftMargin - 5, topPadding);
+                ctx.moveTo(leftMargin, canvas.height - bottomPadding);
+                ctx.lineTo(leftMargin - 5, canvas.height - bottomPadding);
+                ctx.stroke();
 
-            // Draw Y axis labels
-            ctx.fillStyle = Theme.onSurfaceVariant(Material.theme);
-            ctx.font = "10px sans-serif";
-            ctx.textAlign = "right";
-            ctx.textBaseline = "middle";
-            ctx.fillText(realMaxY.toFixed(2), leftMargin - 8, topPadding);
-            ctx.fillText(realMinY.toFixed(2), leftMargin - 8, canvas.height - bottomPadding);
+                // Draw Y axis labels
+                ctx.fillStyle = Theme.onSurfaceVariant(Material.theme);
+                ctx.font = "10px sans-serif";
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.fillText(realMaxY.toFixed(2), leftMargin - 8, topPadding);
+                ctx.fillText(realMinY.toFixed(2), leftMargin - 8, canvas.height - bottomPadding);
+            }
 
             // Draw cue points
             ctx.lineWidth = 1;
@@ -192,7 +254,7 @@ Column {
             ctx.textBaseline = "middle";
 
             // Draw 0 mark and line
-            if (minY <= 0 && maxY >= 0) {
+            if (root.showYAxis && minY <= 0 && maxY >= 0) {
                 var y0 = scaleY(0);
 
                 // Draw horizontal line
@@ -231,25 +293,24 @@ Column {
                 var x = scaleX(cue.position);
                 var width = scaleX(cue.position + cue.length) - x;
 
-                if (cue.label.toUpperCase().startsWith("P")) {
-                    ctx.fillStyle = Qt.alpha(Theme.harmonize('#ffffff', Material.theme), 0.5);
-                    ctx.strokeStyle = Theme.outline(Material.theme);
-                } else if (cue.label.toUpperCase().startsWith("N")) {
-                    ctx.fillStyle = Qt.alpha(Theme.harmonize("#4CAF50", Material.theme), 0.5);
-                    ctx.strokeStyle = Theme.outline(Material.theme);
-                } else if (cue.label.toUpperCase().startsWith("T")) {
-                    ctx.fillStyle = Qt.alpha(Theme.harmonize('#ffffff', Material.theme), 0.5);
-                    ctx.strokeStyle = Theme.outline(Material.theme);
-                } else {
-                    ctx.fillStyle = Qt.alpha(Theme.harmonize("#ffffff", Material.theme), 0.1);
-                    ctx.strokeStyle = Theme.outline(Material.theme);
+                // Only nucleus bands are tinted. Pauses and transitions show
+                // the plot panel, so they need no fill or border of their own.
+                if (cue.label.toUpperCase().startsWith("N")) {
+                    ctx.save();
+                    plotPath();
+                    ctx.clip();
+                    ctx.fillStyle = Qt.alpha(root.chartNucleus, 0.16);
+                    ctx.fillRect(x, topPadding, width, graphHeight);
+                    ctx.strokeStyle = Qt.alpha(root.chartNucleus, 0.45);
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.round(x) + 0.5, topPadding);
+                    ctx.lineTo(Math.round(x) + 0.5, topPadding + graphHeight);
+                    ctx.moveTo(Math.round(x + width) - 0.5, topPadding);
+                    ctx.lineTo(Math.round(x + width) - 0.5, topPadding + graphHeight);
+                    ctx.stroke();
+                    ctx.restore();
                 }
-
-                // Draw rectangle
-                ctx.beginPath();
-                ctx.rect(x, topPadding, width, graphHeight);
-                ctx.fill();
-                ctx.stroke();
 
                 // Draw label
                 if (root.showCueLabels || root.cueNLabels.length > 0) {
@@ -267,8 +328,16 @@ Column {
                                 ctx.save();
                                 let nFontSize = AppScale.fs(21);
                                 ctx.font = "bold " + nFontSize + "px sans-serif";
+                                var textW = ctx.measureText(nLabel).width;
+                                var maxW = Math.max(width - 4, 1);
+                                if (textW > maxW) {
+                                    nFontSize = Math.max(AppScale.fs(9), Math.floor(nFontSize * maxW / textW));
+                                    ctx.font = "bold " + nFontSize + "px sans-serif";
+                                    textW = ctx.measureText(nLabel).width;
+                                }
+                                var cx = Math.min(Math.max(x + width / 2, textW / 2 + 2), canvas.width - textW / 2 - 2);
                                 ctx.fillStyle = Theme.primary(Material.theme);
-                                ctx.fillText(nLabel, x + width / 2, labelY + 16);
+                                ctx.fillText(nLabel, cx, labelY + 16);
                                 ctx.restore();
                             }
                         }
@@ -298,9 +367,25 @@ Column {
             console.log("Drawing datasets with colors:", colors);
 
             ctx.save();
-            ctx.beginPath();
-            ctx.rect(leftMargin, topPadding, graphWidth, graphHeight);
+            plotPath();
             ctx.clip();
+
+            // Area between the first two curves: trace dataset 0 forward and
+            // dataset 1 backward. Crossings form separate loops, all filled.
+            if (root.fillBetween && datasets.length >= 2
+                    && datasets[0].length >= 2 && datasets[1].length >= 2) {
+                var fa = datasets[0];
+                var fb = datasets[1];
+                ctx.beginPath();
+                ctx.moveTo(scaleX(fa[0].x), scaleY(fa[0].y, 0));
+                for (var fi = 1; fi < fa.length; fi++)
+                    ctx.lineTo(scaleX(fa[fi].x), scaleY(fa[fi].y, 0));
+                for (var fj = fb.length - 1; fj >= 0; fj--)
+                    ctx.lineTo(scaleX(fb[fj].x), scaleY(fb[fj].y, 1));
+                ctx.closePath();
+                ctx.fillStyle = Qt.alpha(root.fillBetweenColor, root.fillBetweenOpacity);
+                ctx.fill();
+            }
 
             for (var d = 0; d < datasets.length; d++) {
                 var data = datasets[d];
@@ -316,21 +401,18 @@ Column {
                     ctx.lineTo(scaleX(data[i].x), scaleY(data[i].y, d));
                 }
 
-                ctx.strokeStyle = colors[d % colors.length];
-                ctx.lineWidth = root.lineWidth;
+                var widthScale = (root.datasetWidthScales && d < root.datasetWidthScales.length) ? root.datasetWidthScales[d] : 1.0;
+                var opacity = (root.datasetOpacities && d < root.datasetOpacities.length) ? root.datasetOpacities[d] : 1.0;
+                ctx.strokeStyle = Qt.alpha(colors[d % colors.length], opacity);
+                ctx.lineWidth = root.lineWidth * widthScale;
                 ctx.lineJoin = "round";
+                ctx.lineCap = "round";
                 ctx.stroke();
             }
 
             // Draw threshold line OUTSIDE clipping region
             if (root.thresholdValue !== null && typeof root.thresholdValue === "number") {
-                // Calculate Y position
-                var scaledThresholdY = (root.thresholdValue - minY) / rangeY * graphHeight;
-                var thresholdY = graphHeight + topPadding - scaledThresholdY;
-                
-                // Ensure Y is within visible bounds
-                if (thresholdY < topPadding) thresholdY = topPadding;
-                if (thresholdY > graphHeight + topPadding) thresholdY = graphHeight + topPadding;
+                var thresholdY = scaleY(root.thresholdValue);
 
                 console.log("Drawing threshold line at Y:", thresholdY, "Canvas bounds: top=", topPadding, "bottom=", graphHeight + topPadding, "leftMargin=", leftMargin, "graphWidth=", graphWidth);
                 
@@ -344,6 +426,13 @@ Column {
                 console.log("Threshold line drawn");
             }
             ctx.restore();
+
+            // Thin panel outline, drawn last so bands do not cover it.
+            ctx.beginPath();
+            ctx.roundedRect(leftMargin + 0.5, topPadding + 0.5, graphWidth - 1, graphHeight - 1, plotRadius, plotRadius);
+            ctx.strokeStyle = Qt.alpha(root.chartInk, root.darkTheme ? 0.5 : 0.25);
+            ctx.lineWidth = 1;
+            ctx.stroke();
         }
     }
 
@@ -362,6 +451,13 @@ Column {
     onDatasetColorsChanged: {
         canvas.requestPaint();
     }
+
+    onDatasetWidthScalesChanged: canvas.requestPaint()
+    onDatasetOpacitiesChanged: canvas.requestPaint()
+    onLineWidthChanged: canvas.requestPaint()
+    onFillBetweenChanged: canvas.requestPaint()
+    onFillBetweenColorChanged: canvas.requestPaint()
+    onFillBetweenOpacityChanged: canvas.requestPaint()
 
     onThresholdValueChanged: {
         canvas.requestPaint();

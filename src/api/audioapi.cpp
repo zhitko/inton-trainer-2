@@ -14,6 +14,7 @@
 #include <memory>
 
 #include <QAudioOutput>
+#include <QCoreApplication>
 #include <QEventLoop>
 #include <QMediaPlayer>
 #include <QTimer>
@@ -186,7 +187,7 @@ bool AudioApi::requestAudioPermission()
 #ifdef Q_OS_ANDROID
     // Qt 6.5+ QPermission API for runtime permission requests
     QMicrophonePermission microphonePermission;
-    auto *app = qApp;
+    auto *app = QCoreApplication::instance();
     if (!app) return false;
     if (app->checkPermission(microphonePermission) == Qt::PermissionStatus::Granted) {
         return true;
@@ -196,7 +197,7 @@ bool AudioApi::requestAudioPermission()
     // permissionResultReceived signal.
     app->requestPermission(microphonePermission, this,
         [this](const QPermission &permission) {
-            bool granted = (qApp->checkPermission(permission) == Qt::PermissionStatus::Granted);
+            bool granted = (permission.status() == Qt::PermissionStatus::Granted);
             if (!granted) {
                 LOG_WARNING() << "RECORD_AUDIO permission denied by user";
             }

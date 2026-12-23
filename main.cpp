@@ -24,6 +24,16 @@
 #include "qmllogger.h"
 #include "src/services/helpers/fileLogger.h"
 
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
+
 #ifdef Q_OS_ANDROID
 /**
  * Extracts bundled assets from the APK to the writable app data directory.
@@ -90,10 +100,48 @@ static void extractAndroidAssets()
 }
 #endif // Q_OS_ANDROID
 
+#ifdef Q_OS_WIN
+// Use the standard windeployqt layout, anchored to the executable rather
+// than the working directory. Configure Qt directly instead of changing
+// process-wide DLL search rules or Qt environment variables.
+static bool prepareWindowsQtPlugins()
+{
+    wchar_t buffer[32768];
+    const DWORD length = GetModuleFileNameW(nullptr, buffer, 32768);
+    if (length == 0 || length >= 32768)
+        return true;
+
+    const QString exeDir = QFileInfo(QString::fromWCharArray(buffer, int(length))).absolutePath();
+    const QDir dir(exeDir);
+    const bool bundledQt = QFileInfo::exists(dir.filePath(QStringLiteral("Qt6Core.dll")));
+    if (!bundledQt)
+        return true;
+
+    if (!QFileInfo::exists(dir.filePath(QStringLiteral("platforms/qwindows.dll")))) {
+        MessageBoxW(nullptr,
+            L"Inton Trainer cannot start because platforms\\qwindows.dll "
+            L"was not found next to the program.\n\n"
+            L"Unzip the whole package into a folder and run the program from that folder. "
+            L"Leave the DLL files and the platforms and qml folders beside the program.",
+            L"Inton Trainer",
+            MB_OK | MB_ICONERROR);
+        return false;
+    }
+
+    QCoreApplication::setLibraryPaths({exeDir});
+    return true;
+}
+#endif
+
 int main(int argc, char* argv[])
 {
     // Initialize file logger (clears the log file)
     FileLogger::getInstance().initialize();
+
+#ifdef Q_OS_WIN
+    if (!prepareWindowsQtPlugins())
+        return 1;
+#endif
 
 #ifdef Q_OS_ANDROID
     // Extract bundled assets (settings.ini, data/patterns, …) from APK

@@ -4,6 +4,7 @@ import QtQuick.Controls.Material 6.8
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Effects
+import QtQuick.Window
 
 import by.intontrainer.wavfile 1.0
 import by.intontrainer.file 1.0
@@ -19,6 +20,7 @@ Page {
     padding: 0
 
     readonly property bool isTrainingPage: true
+    readonly property var settingsApi: ApplicationWindow.window ? ApplicationWindow.window.settingsApi : null
 
     // ── Page state ──────────────────────────────────────────────────────────
     property string referenceFilePath: ""
@@ -52,6 +54,7 @@ Page {
     // ── User results ─────────────────────────────────────────────────────
     property var    userUMP:                   null
     property double shapeSimilarity:           0
+    property bool   hasSimilarityScore:        false
     property var    previousShapeSimilarities: []
 
     property var userVadA:     []
@@ -133,16 +136,21 @@ Page {
     readonly property bool isShort: AppScale.isShort
     readonly property int pagePadding: AppScale.pagePadding
     readonly property int sideSlotMinWidth: isCompact ? 56 : 72
-    // Status + hint + playback dot must stay above the nav on every phone.
-    readonly property int controlFooterMinHeight: isCompact ? (isShort ? 100 : 112) : 140
+    // Play control is one fixed slot: the button and a single caption line.
+    // Recording and playback swap the contents, they do not change the height.
+    readonly property int playSlotSize: isCompact ? (isShort ? 56 : 64) : 76
+    readonly property int playCaptionHeight: AppScale.fs(isCompact ? (isShort ? 11 : 12) : 14) + 6
+    readonly property int controlFooterMinHeight: playSlotSize + 2 + playCaptionHeight
+    // Smallest plot that still shows the contour. The card fills whatever
+    // height is left after the result card and the on-screen controls.
+    readonly property int graphFloor: (isShort && isCompact) ? 120 : (isShort ? 160 : (isCompact ? 180 : (isNarrow ? 220 : 280)))
     readonly property int graphMinHeight: {
-        const card = isCompact ? 56 : 80
-        const gaps = (isCompact ? 10 : 16) * 2 + pagePadding * 2
-        const floor = (isShort && isCompact) ? 120 : (isShort ? 160 : (isCompact ? 180 : (isNarrow ? 220 : 280)))
+        const card = isCompact ? 48 : 64
+        const gaps = (isCompact ? 10 : 16) * 2 + (isCompact ? 4 : 8) * 2
         const available = scrollView.availableHeight
         if (available > 0)
-            return Math.max(100, Math.min(floor, available - card - controlFooterMinHeight - gaps))
-        return floor
+            return Math.max(100, Math.min(graphFloor, available - card - controlFooterMinHeight - gaps))
+        return graphFloor
     }
 
     onTrainingModeChanged: {
@@ -451,7 +459,29 @@ Page {
             // Set current similarity to the latest result if no new recording yet
             if (root.shapeSimilarity === 0) {
                 root.shapeSimilarity = results[results.length - 1];
+                root.hasSimilarityScore = true;
             }
+        }
+    }
+
+    function openTestFile() {
+        _wasRecordingBeforeDialog = trainingAudioApi.isRecording;
+        cancelPendingRecording();
+        root.guidedState = root.gsIdle;
+        if (_wasRecordingBeforeDialog) {
+            console.log("Stopping recording before opening test file dialog");
+            _isExiting = true; // Prevent automatic restart when stopping
+            trainingAudioApi.stopRecording();
+        }
+
+        var testFolderPath = fileApi.getApplicationDirPath() + "/data/test";
+        console.log("Opening test file dialog: " + testFolderPath);
+        if (!fileApi.directoryExists(testFolderPath)) {
+            console.warn("Directory does not exist: " + testFolderPath);
+        } else {
+            // Use FileApi helper to get properly formatted URL (crucial for Windows to avoid UNC timeout)
+            testFileDialog.currentFolder = fileApi.getUrlFromPath(testFolderPath);
+            testFileDialog.open();
         }
     }
 
@@ -823,6 +853,7 @@ Page {
             root.previousShapeSimilarities = [Math.round(root.shapeSimilarity)].concat(root.previousShapeSimilarities).slice(0, 5);
         }
         root.shapeSimilarity = newShapeSimilarity;
+        root.hasSimilarityScore = true;
 
         root.userVadA = trainingAudioApi.getVadA();
         root.userVadU = trainingAudioApi.getVadU();
@@ -862,189 +893,85 @@ Page {
 
         ColumnLayout {
             id: pageLayout
-            width: Math.max(0, scrollView.availableWidth - root.pagePadding * 2)
-            x: root.pagePadding
-            y: root.pagePadding
-            height: Math.max(implicitHeight, scrollView.availableHeight - root.pagePadding * 2)
+            width: Math.max(0, Math.min(AppScale.maxContentWidth, scrollView.availableWidth - root.pagePadding * 2))
+            x: (scrollView.availableWidth - width) / 2
+            y: root.isCompact ? 4 : 8
+            // No extra gap under the play controls; that height goes to the chart.
+            height: Math.max(implicitHeight, scrollView.availableHeight - y)
             spacing: root.isCompact ? 10 : 16
 
-            // Shape Similarity Card
             Rectangle {
                 id: shapeSimilarityCard
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.max(root.isCompact ? 56 : 80,
-                                                 currentResultColumn.implicitHeight + (root.isCompact ? 12 : 20))
-                color: Theme.secondaryContainer(root.Material.theme)
-                radius: root.isCompact ? 12 : 16
+                Layout.preferredHeight: resultRow.implicitHeight + (root.isCompact ? 8 : 12)
+                radius: root.isCompact ? 20 : 28
                 clip: true
-
-                layer.enabled: true
-                layer.effect: MultiEffect {
-                    shadowEnabled: true
-                    shadowColor: Qt.rgba(0, 0, 0, 0.15)
-                    blur: 0.5
-                    shadowVerticalOffset: 6
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0.0; color: Theme.primaryContainer(root.Material.theme) }
+                    GradientStop { position: 1.0; color: Theme.tertiaryContainer(root.Material.theme) }
                 }
 
-                // Card title — hidden on narrow screens so the score stays centered
-                Text {
-                    id: cardTitle
-                    anchors {
-                        verticalCenter: currentResultColumn.verticalCenter
-                        left: parent.left
-                        leftMargin: root.isCompact ? 12 : 24
-                    }
-                    visible: shapeSimilarityCard.width >= 520
-                    text: qsTr("Similarity")
-                    font.pixelSize: AppScale.fs(24)
-                    font.weight: 600
-                    color: Theme.onSecondaryContainer(root.Material.theme)
-                    opacity: 0.55
-                }
-
-                // Current result — centered
-                Column {
-                    id: currentResultColumn
-                    anchors.centerIn: parent
+                RowLayout {
+                    id: resultRow
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.margins: root.isCompact ? 6 : 8
                     spacing: 0
 
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: Math.round(root.shapeSimilarity) + "%"
-                        font.pixelSize: AppScale.fs(root.isCompact ? 28 : 38)
-                        font.weight: 700
-                        color: Theme.primary(root.Material.theme)
-
-                        Behavior on text {
-                            SequentialAnimation {
-                                NumberAnimation {
-                                    target: currentResultColumn
-                                    property: "scale"
-                                    from: 1.0
-                                    to: 1.12
-                                    duration: 120
-                                    easing.type: Easing.OutQuad
-                                }
-                                NumberAnimation {
-                                    target: currentResultColumn
-                                    property: "scale"
-                                    from: 1.12
-                                    to: 1.0
-                                    duration: 180
-                                    easing.type: Easing.OutBack
-                                }
-                            }
-                        }
-                    }
-
-                    // Trend indicator: show delta vs most recent previous result
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        visible: root.previousShapeSimilarities.length > 0
-                        property int delta: root.previousShapeSimilarities.length > 0 ? Math.round(root.shapeSimilarity) - root.previousShapeSimilarities[0] : 0
-                        text: delta > 0 ? ("▲ +" + delta + "%") : (delta < 0 ? ("▼ " + delta + "%") : "● 0%")
-                        font.pixelSize: AppScale.fs(12)
-                        font.weight: 600
-                        color: delta > 0 ? "#4caf50" : (delta < 0 ? "#ef5350" : Theme.onSecondaryContainer(root.Material.theme))
-                        opacity: 0.85
-                    }
-                }
-
-                // Separator arrow: current → history
-                Text {
-                    id: separatorArrow
-                    anchors {
-                        left: currentResultColumn.right
-                        leftMargin: root.isCompact ? 4 : 6
-                        verticalCenter: currentResultColumn.verticalCenter
-                    }
-                    visible: root.previousShapeSimilarities.length > 0 && !root.isCompact
-                    text: "›"
-                    font.pixelSize: AppScale.fs(root.isCompact ? 16 : 20)
-                    color: Theme.primary(root.Material.theme)
-                    opacity: 0.7
-                }
-
-                // Previous results — right side, clipped so they never overlap the score
-                // index 0 = most recent (closest to center, largest/boldest)
-                // index N = oldest (far right, smallest/most faded)
-                Row {
-                    id: previousResultsRow
-                    anchors {
-                        left: separatorArrow.visible ? separatorArrow.right : currentResultColumn.right
-                        leftMargin: root.isCompact ? 6 : 12
-                        right: parent.right
-                        rightMargin: root.isCompact ? 8 : 16
-                        verticalCenter: parent.verticalCenter
-                    }
-                    spacing: 0
-                    clip: true
-                    visible: root.previousShapeSimilarities.length > 0 && !root.isCompact
-
-                    Repeater {
-                        model: root.previousShapeSimilarities
-
-                        delegate: Item {
-                            property int baseSize: root.isCompact ? 16 : 22
-                            property int minSize: root.isCompact ? 9 : 10
-                            property real scaledSize: Math.max(minSize, baseSize - index * 3)
-                            property real scaledOpacity: Math.max(0.15, 0.55 - index * 0.10)
-
-                            width: valueText.implicitWidth + (arrowText.visible ? arrowText.implicitWidth : 0) + 2
-                            height: 60
-
-                            Text {
-                                id: valueText
-                                anchors {
-                                    left: parent.left
-                                    verticalCenter: parent.verticalCenter
-                                }
-                                text: modelData + "%"
-                                font.pixelSize: AppScale.fs(scaledSize)
-                                font.weight: index === 0 ? 600 : 500
-                                color: Theme.onSecondaryContainer(root.Material.theme)
-                                opacity: scaledOpacity
-                            }
-
-                            Text {
-                                id: arrowText
-                                anchors {
-                                    left: valueText.right
-                                    verticalCenter: parent.verticalCenter
-                                }
-                                visible: index < root.previousShapeSimilarities.length
-                                text: " ›"
-                                font.pixelSize: AppScale.fs(scaledSize * 0.7)
-                                color: Theme.onSecondaryContainer(root.Material.theme)
-                                opacity: scaledOpacity * 0.6
-                            }
-                        }
+                    ResultMetric {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        Layout.alignment: Qt.AlignTop
+                        label: qsTr("Similarity")
+                        value: root.shapeSimilarity
+                        hasValue: root.hasSimilarityScore
+                        history: root.previousShapeSimilarities
+                        lowerIsBetter: false
                     }
                 }
             }
 
-            // Main Graph — fills leftover viewport height; shrinks on short/narrow screens
-            WaveFormGraph {
-                id: umpGraph
+            // Main graph — fills the space above the on-screen controls.
+            SurfaceCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.minimumHeight: root.graphMinHeight
+                radius: root.isCompact ? 20 : 28
+                baseColor: Theme.surfaceContainerLowest(root.Material.theme)
+
+            WaveFormGraph {
+                id: umpGraph
+                anchors.fill: parent
+                anchors.margins: root.isCompact ? 6 : 8
+                anchors.topMargin: root.isCompact ? 2 : 4
+                anchors.bottomMargin: 2
+                plotTopPadding: 2
                 independentScale: true
-                datasetColors: ["#d62728", "#83270b"]
-                lineWidth: root.isCompact ? 3.5 : 5
+                // Reference is blue, the take is vermillion (Okabe-Ito).
+                datasetColors: ["#0072B2", "#D55E00"]
+                datasetWidthScales: [1.8, 1.0]
+                datasetOpacities: [0.55, 1.0]
+                lineWidth: root.isCompact ? 3 : 4
+                fillBetween: true
+                fillBetweenColor: "#D55E00"
+                fillBetweenOpacity: 0.2
                 showCueLabels: false
-                cueNLabels: root.referenceFileName.replace(/\([^)]*\)/g, "").replace(/\d+/, "").replace("-", "").split(",").map(s => s.trim())
+                showYAxis: false
+                cueNLabels: root.referenceFileName.replace(/\([^)]*\)/g, "").replace(/^[^,]*?\s-\s*/, "").replace(/^\s*\d+\s*/, "").split(",").map(s => s.trim())
             }
-
-
+            }
 
             // Controls — three equal-stretch slots so the center play/record
             // control stays page-centered on every width (phone, tablet, desktop).
             RowLayout {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignHCenter
+                Layout.preferredHeight: root.controlFooterMinHeight
                 Layout.minimumHeight: root.controlFooterMinHeight
-                Layout.bottomMargin: root.pagePadding
+                Layout.maximumHeight: root.controlFooterMinHeight
+                Layout.topMargin: root.isCompact ? -6 : -10
                 spacing: root.isCompact ? 4 : 8
 
                 Item {
@@ -1056,7 +983,7 @@ Page {
                     implicitHeight: Math.max(
                         playReferenceBtn.visible ? playReferenceBtn.implicitHeight : 0,
                         playUserBtn.implicitHeight,
-                        72)
+                        56)
 
                     PlayRoundButton {
                         id: playReferenceBtn
@@ -1077,27 +1004,38 @@ Page {
                     id: centerControls
                     Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
                     Layout.preferredWidth: 200
                     Layout.minimumWidth: 96
                     Layout.maximumWidth: root.isNarrow ? 100000 : 280
-                    spacing: root.isShort ? 2 : (root.isCompact ? 4 : 8)
+                    Layout.preferredHeight: root.controlFooterMinHeight
+                    Layout.minimumHeight: root.controlFooterMinHeight
+                    Layout.maximumHeight: root.controlFooterMinHeight
+                    spacing: 2
                     visible: window.settingsApi ? window.settingsApi.autoStopRecording : false
+                    // Idle shows the play button. From Start until recording
+                    // stops, the same slot shows the meter. Height stays put.
+                    readonly property bool showPlayButton: root.trainingMode === 1
+                            && root.guidedState === root.gsIdle
+                            && !isAnyPlaybackActive
+                            && !trainingAudioApi.isRecording
 
-                    // ── Recording indicator with waveform bars ─────────────────
+                    Item {
+                        id: playSlot
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.preferredWidth: root.playSlotSize
+                        Layout.preferredHeight: root.playSlotSize
+                        Layout.minimumWidth: root.playSlotSize
+                        Layout.minimumHeight: root.playSlotSize
+                        Layout.maximumWidth: root.playSlotSize
+                        Layout.maximumHeight: root.playSlotSize
+
                     Item {
                         id: micLevelIndicator
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: (trainingAudioApi.isRecording || isAnyPlaybackActive)
-                                                ? (root.isCompact ? (root.isShort ? 40 : 48) : 64) : 0
-                        implicitHeight: Layout.preferredHeight
-                        opacity: (trainingAudioApi.isRecording || isAnyPlaybackActive) ? 1.0 : 0.0
+                        anchors.fill: parent
+                        opacity: (!centerControls.showPlayButton
+                                   && (trainingAudioApi.isRecording || isAnyPlaybackActive)) ? 1.0 : 0.0
                         clip: true
 
-                        Behavior on Layout.preferredHeight {
-                            NumberAnimation { duration: 200; easing.type: Easing.InOutQuad }
-                        }
                         Behavior on opacity {
                             NumberAnimation { duration: 200 }
                         }
@@ -1208,71 +1146,22 @@ Page {
                         }
                     }
 
-                    Text {
-                        id: statusLabel
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: visible ? implicitHeight : 0
-                        visible: !(root.trainingMode === 1 && root.guidedState === root.gsIdle) || isAnyPlaybackActive
-                        text: {
-                            if (root._isVadPaused) return qsTr("Paused");
-                            if (root.trainingMode === 1) {
-                                switch (root.guidedState) {
-                                    case root.gsPlaying:    return qsTr("Playing...");
-                                    case root.gsPending:    return qsTr("Get ready...");
-                                    case root.gsListening:  return qsTr("Listening...");
-                                    case root.gsProcessing: return qsTr("Processing...");
-                                    default: return isAnyPlaybackActive ? qsTr("Playing...") : "";
-                                }
-                            }
-                            return isAnyPlaybackActive ? qsTr("Playing...") :
-                                   (trainingAudioApi.isRecording ? qsTr("Listening...") : qsTr("Processing..."));
-                        }
-                        font.pixelSize: AppScale.fs(root.isCompact ? (root.isShort ? 16 : 18) : 26)
-                        font.weight: 600
-                        horizontalAlignment: Text.AlignHCenter
-                        wrapMode: Text.WordWrap
-                        maximumLineCount: 2
-                        elide: Text.ElideRight
-                        color: {
-                            if (root._isVadPaused) return Theme.error(root.Material.theme);
-                            if (root.trainingMode === 1) {
-                                if (root.guidedState === root.gsListening)
-                                    return Theme.success(root.Material.theme);
-                                if (root.guidedTimedOut)
-                                    return Theme.error(root.Material.theme);
-                                return Theme.primary(root.Material.theme);
-                            }
-                            return isAnyPlaybackActive ? Theme.primary(root.Material.theme) :
-                                   (trainingAudioApi.isRecording ? Theme.success(root.Material.theme) : Theme.error(root.Material.theme));
-                        }
-                    }
-
                     Item {
                         id: guidedPlayBtn
-                        Layout.alignment: Qt.AlignHCenter
-                        readonly property int btnSize: root.isCompact ? (root.isShort ? 56 : 72) : 84
-                        Layout.preferredWidth: btnSize
-                        Layout.preferredHeight: btnSize
-                        Layout.minimumWidth: btnSize
-                        Layout.minimumHeight: btnSize
-                        implicitWidth: btnSize
-                        implicitHeight: btnSize
-                        visible: root.trainingMode === 1 && root.guidedState === root.gsIdle && !isAnyPlaybackActive && !trainingAudioApi.isRecording
+                        anchors.fill: parent
+                        visible: centerControls.showPlayButton
 
                         Rectangle {
                             id: guidedOuterCircle
                             anchors.fill: parent
                             radius: width / 2
-                            color: "transparent"
-                            border.color: Theme.outline(Material.theme)
-                            border.width: 1
+                            color: Qt.alpha(root.guidedTimedOut ? Theme.error(Material.theme) : Theme.primary(Material.theme), 0.14)
                         }
 
                         Rectangle {
                             id: guidedInnerCircle
                             anchors.centerIn: parent
-                            width: parent.width - 8
+                            width: parent.width - 10
                             height: width
                             radius: width / 2
                             color: root.guidedTimedOut ? Theme.error(Material.theme) : Theme.primary(Material.theme)
@@ -1282,7 +1171,7 @@ Page {
                                 text: root.guidedTimedOut ? Icons.faRedo : Icons.faPlay
                                 font.family: Icons.familySolid
                                 font.weight: Font.Black
-                                font.pixelSize: AppScale.fs(root.isCompact ? 22 : 28)
+                                font.pixelSize: AppScale.fs(root.isCompact ? 18 : 22)
                                 color: root.guidedTimedOut ? Theme.onError(Material.theme) : Theme.onPrimary(Material.theme)
                             }
 
@@ -1296,31 +1185,57 @@ Page {
                             }
                         }
                     }
+                    }
 
                     Text {
                         id: hintLabel
                         Layout.alignment: Qt.AlignHCenter
                         Layout.fillWidth: true
-                        Layout.preferredHeight: visible ? implicitHeight : 0
-                        Layout.bottomMargin: 2
-                        visible: hintLabel.text.length > 0
-                        opacity: 0.7
-                        text: {
-                            if (root._isVadPaused) return qsTr("Press Continue to continue recording.");
-                            if (isAnyPlaybackActive) return qsTr("Listen carefully");
-                            if (root.trainingMode === 1 && root.guidedState === root.gsIdle && !isAnyPlaybackActive) {
-                                return root.guidedTimedOut
-                                    ? qsTr("No speech detected — press to try again")
-                                    : qsTr("Press to start");
-                            }
-                            return "";
-                        }
+                        Layout.preferredHeight: root.playCaptionHeight
+                        Layout.minimumHeight: root.playCaptionHeight
+                        Layout.maximumHeight: root.playCaptionHeight
+                        verticalAlignment: Text.AlignVCenter
                         font.pixelSize: AppScale.fs(root.isCompact ? (root.isShort ? 11 : 12) : 14)
-                        color: Theme.onSurface(root.Material.theme)
+                        font.weight: centerControls.showPlayButton ? 400 : 600
+                        opacity: text.length > 0 ? (centerControls.showPlayButton ? 0.7 : 1.0) : 0
                         horizontalAlignment: Text.AlignHCenter
-                        wrapMode: Text.WordWrap
-                        maximumLineCount: 2
+                        wrapMode: Text.NoWrap
                         elide: Text.ElideRight
+                        text: {
+                            if (centerControls.showPlayButton) {
+                                if (root._isVadPaused)
+                                    return qsTr("Press Continue to continue recording.");
+                                if (root.guidedTimedOut)
+                                    return qsTr("No speech detected — press to try again");
+                                return qsTr("Press to start");
+                            }
+                            if (isAnyPlaybackActive)
+                                return qsTr("Listen carefully");
+                            if (root._isVadPaused)
+                                return qsTr("Paused");
+                            if (root.trainingMode === 1) {
+                                switch (root.guidedState) {
+                                    case root.gsPlaying:    return qsTr("Playing...");
+                                    case root.gsPending:    return qsTr("Get ready...");
+                                    case root.gsListening:  return qsTr("Listening...");
+                                    case root.gsProcessing: return qsTr("Processing...");
+                                    default: return "";
+                                }
+                            }
+                            return trainingAudioApi.isRecording ? qsTr("Listening...") : qsTr("Processing...");
+                        }
+                        color: {
+                            if (root._isVadPaused || root.guidedTimedOut)
+                                return Theme.error(root.Material.theme);
+                            if (!centerControls.showPlayButton && root.trainingMode === 1
+                                    && root.guidedState === root.gsListening)
+                                return Theme.success(root.Material.theme);
+                            if (!centerControls.showPlayButton && trainingAudioApi.isRecording)
+                                return Theme.success(root.Material.theme);
+                            return centerControls.showPlayButton
+                                    ? Theme.onSurface(root.Material.theme)
+                                    : Theme.primary(root.Material.theme);
+                        }
                     }
                 }
 
@@ -1362,158 +1277,68 @@ Page {
                 }
             }
 
-
-            // Pause/Resume VAD Button
-            Button {
-                id: pauseVadButton
+            // Pause stays on its own row. Open file lives in the navigation bar.
+            RowLayout {
+                id: secondaryActions
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: root.isCompact ? 200 : 160
-                Layout.maximumWidth: pageLayout.width
-                Layout.preferredHeight: 50
-                flat: false
-                visible: (window.settingsApi ? window.settingsApi.autoStopRecording : false)
-                         && root.trainingMode === 0
+                Layout.fillWidth: true
+                Layout.maximumWidth: implicitWidth
+                spacing: root.isCompact ? 8 : 12
+                visible: pauseVadButton.visible
 
-                contentItem: Text {
-                    text: root._isVadPaused ? qsTr("Continue") : qsTr("Pause")
-                    font.pixelSize: AppScale.fs(16)
-                    font.weight: 600
-                    color: pauseVadButton.down ? Qt.darker(Theme.onSecondaryContainer(root.Material.theme), 1.1) : Theme.onSecondaryContainer(root.Material.theme)
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
+                Button {
+                    id: pauseVadButton
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: root.isCompact ? 140 : 160
+                    Layout.maximumWidth: Layout.preferredWidth
+                    Layout.preferredHeight: 48
+                    flat: false
+                    visible: (window.settingsApi ? window.settingsApi.autoStopRecording : false)
+                             && root.trainingMode === 0
 
-                    Behavior on text {
-                        enabled: false
-                    }
-                }
+                    contentItem: Text {
+                        text: root._isVadPaused ? qsTr("Continue") : qsTr("Pause")
+                        font.pixelSize: AppScale.fs(16)
+                        font.weight: 600
+                        color: Theme.onSecondaryContainer(root.Material.theme)
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
 
-                background: Rectangle {
-                    radius: 24
-                    gradient: Gradient {
-                        GradientStop {
-                            position: 0.0
-                            color: pauseVadButton.hovered ? Qt.lighter(Theme.primaryContainer(root.Material.theme), 1.08) : Theme.primaryContainer(root.Material.theme)
-                        }
-                        GradientStop {
-                            position: 1.0
-                            color: pauseVadButton.hovered ? Theme.primaryContainer(root.Material.theme) : Qt.darker(Theme.primaryContainer(root.Material.theme), 1.08)
+                        Behavior on text {
+                            enabled: false
                         }
                     }
 
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: 200
+                    background: Rectangle {
+                        radius: height / 2
+                        color: Theme.secondaryContainer(root.Material.theme)
+                        border.width: pauseVadButton.visualFocus ? 2 : 0
+                        border.color: Theme.primary(root.Material.theme)
+                        scale: pauseVadButton.pressed ? 0.97 : 1.0
+                        Behavior on scale {
+                            NumberAnimation { duration: 100 }
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: parent.radius
+                            color: Theme.onSecondaryContainer(root.Material.theme)
+                            opacity: pauseVadButton.pressed ? 0.12 : (pauseVadButton.hovered ? 0.08 : 0)
                         }
                     }
 
-                    layer.enabled: true
-                    layer.effect: MultiEffect {
-                        shadowEnabled: true
-                        shadowColor: Qt.rgba(0, 0, 0, 0.2)
-                        blur: pauseVadButton.hovered ? 0.3 : 0.2
-                        shadowVerticalOffset: pauseVadButton.hovered ? 6 : 4
-                    }
-
-                    scale: pauseVadButton.pressed ? 0.95 : (pauseVadButton.hovered ? 1.02 : 1.0)
-                    Behavior on scale {
-                        NumberAnimation {
-                            duration: 100
-                            easing.type: Easing.OutBack
-                        }
-                    }
-                }
-
-                onClicked: {
-                    if (root._isVadPaused) {
-                        // Resume VAD without recalibration (calibration already performed on HomePage)
-                        root._isVadPaused = false;
-                        startRecording();
-                    } else {
-                        // Pause VAD
-                        root._isVadPaused = true;
-                        cancelPendingRecording();
-                        trainingAudioApi.stopRecording();
-                    }
-                }
-            }
-
-            // Open Test File Button (desktop only — file picker is not used on mobile)
-            Button {
-                id: openTestFileButton
-                visible: !AppScale.isMobile
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: root.isCompact ? 200 : 240
-                Layout.maximumWidth: pageLayout.width
-                Layout.preferredHeight: 50
-                Layout.bottomMargin: root.pagePadding
-                flat: false
-
-                contentItem: Text {
-                    text: qsTr("Open Test File")
-                    font.pixelSize: AppScale.fs(16)
-                    font.weight: 600
-                    color: openTestFileButton.down ? Qt.darker(Theme.onPrimary(root.Material.theme), 1.1) : Theme.onPrimary(root.Material.theme)
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-
-                background: Rectangle {
-                    radius: 24
-                    gradient: Gradient {
-                        GradientStop {
-                            position: 0.0
-                            color: openTestFileButton.hovered ? Qt.lighter(Theme.primary(root.Material.theme), 1.1) : Theme.primary(root.Material.theme)
-                        }
-                        GradientStop {
-                            position: 1.0
-                            color: openTestFileButton.hovered ? Theme.primary(root.Material.theme) : Qt.darker(Theme.primary(root.Material.theme), 1.2)
-                        }
-                    }
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: 200
-                        }
-                    }
-
-                    layer.enabled: true
-                    layer.effect: MultiEffect {
-                        shadowEnabled: true
-                        shadowColor: Qt.rgba(0, 0, 0, 0.2)
-                        blur: openTestFileButton.hovered ? 0.3 : 0.2
-                        shadowVerticalOffset: openTestFileButton.hovered ? 6 : 4
-                    }
-
-                    scale: openTestFileButton.pressed ? 0.95 : (openTestFileButton.hovered ? 1.02 : 1.0)
-                    Behavior on scale {
-                        NumberAnimation {
-                            duration: 100
-                            easing.type: Easing.OutBack
+                    onClicked: {
+                        if (root._isVadPaused) {
+                            root._isVadPaused = false;
+                            startRecording();
+                        } else {
+                            root._isVadPaused = true;
+                            cancelPendingRecording();
+                            trainingAudioApi.stopRecording();
                         }
                     }
                 }
 
-                onClicked: {
-                    // Stop recording before opening the dialog
-                    _wasRecordingBeforeDialog = trainingAudioApi.isRecording;
-                    cancelPendingRecording();
-                    root.guidedState = root.gsIdle;
-                    if (_wasRecordingBeforeDialog) {
-                        console.log("Stopping recording before opening test file dialog");
-                        _isExiting = true; // Prevent automatic restart when stopping
-                        trainingAudioApi.stopRecording();
-                    }
-                    
-                    var testFolderPath = fileApi.getApplicationDirPath() + "/data/test";
-                    console.log("Opening test file dialog: " + testFolderPath);
-                    if (!fileApi.directoryExists(testFolderPath)) {
-                        console.warn("Directory does not exist: " + testFolderPath);
-                    } else {
-                        // Use FileApi helper to get properly formatted URL (crucial for Windows to avoid UNC timeout)
-                        testFileDialog.currentFolder = fileApi.getUrlFromPath(testFolderPath);
-                        testFileDialog.open();
-                    }
-                }
             }
 
             FileDialog {
@@ -1530,19 +1355,16 @@ Page {
                     // the result before the microphone starts again.
                     if (root.trainingMode === 0 && window.settingsApi && window.settingsApi.autoStopRecording) {
                         root._isVadPaused = true;
-                        // Recording is already stopped (it was stopped before opening the dialog);
-                        // just leave _isExiting reset so the page stays in a clean state.
                         _isExiting = false;
                     }
                     _isExiting = false;
                 }
                 onRejected: {
                     console.log("testFileDialog rejected");
-                    // Resume recording if it was active before opening the dialog and VAD is not paused
                     _isExiting = false;
                     if (root.trainingMode === 0 && _wasRecordingBeforeDialog && !root._isVadPaused && window.settingsApi && window.settingsApi.autoStopRecording) {
                         console.log("Resuming recording after opening test file dialog");
-                        _isExiting = false; // Allow recording to auto-restart
+                        _isExiting = false;
                         root.startRecording();
                     }
                 }

@@ -13,6 +13,7 @@ import "../utils"
 Page {
     id: recordsPage
     title: qsTr("Records")
+    readonly property string navId: "records"
 
     Material.theme: window.theme
 
