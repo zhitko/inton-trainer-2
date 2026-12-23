@@ -13,7 +13,7 @@
 # Language base may also be set with INTON_BASE=zh|en.
 #
 # Environment:
-#   QT_ROOT               Qt installation root (default: $HOME/Qt/6.12.0)
+#   QT_ROOT               Qt installation root (default: $HOME/Qt/6.12.1)
 #   QT_WINDOWS            Windows kit directory
 #                         (default: $QT_ROOT/mingw_64, or msvc2022_64)
 #   QT_HOST_PATH          Linux Qt used for moc / qmlcachegen when
@@ -43,7 +43,7 @@
 
 set -euo pipefail
 
-QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.0}"
+QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
 APP_TARGET="appinton-trainer-2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -334,7 +334,7 @@ Linux cross builds need three things:
 
   2. MinGW cross compiler, posix threads, SEH exceptions.
      Check QT_GCC_*_VERSION in the kit's mkspecs/qconfig.pri
-     (Qt 6.12.0 uses GCC 15.1). GCC 13 is also supported via the
+     (Qt 6.12.1 uses GCC 15.1). GCC 13 is also supported via the
      bundled compatibility marker, with runtime entry-point validation:
        sudo apt install g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64
        sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix

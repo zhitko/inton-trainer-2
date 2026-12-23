@@ -21,7 +21,7 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # Configuration — override any of these via environment variables
 # ---------------------------------------------------------------------------
-QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.0}"
+QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
 ANDROID_SDK="${ANDROID_SDK:-$HOME/Android/Sdk}"
 ANDROID_NDK="${ANDROID_NDK:-$ANDROID_SDK/ndk/27.2.12479018}"
 # Qt 6.12 Android packaging uses Gradle 9.5.1 / AGP 9.2.1 and requires JDK 21.

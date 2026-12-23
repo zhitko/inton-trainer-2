@@ -157,7 +157,7 @@ Home
 ### Build Requirements
 
 - **CMake**: 3.16 or higher
-- **Qt**: 6.12 or higher with the following modules:
+- **Qt**: 6.12.1 or higher with the following modules:
   - Qt Quick
   - Qt Multimedia
   - Qt Linguist Tools
@@ -237,7 +237,7 @@ CMake and the packaging scripts read `INTON_BASE` from `.env`, so the IDE can co
 It needs the Qt **gcc_64** kit. The image runs on systems whose glibc is at least as new as the machine that built it. The microphone uses the host PulseAudio or PipeWire library.
 
 ```bash
-QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_appimage.sh zh release
+QT_ROOT="$HOME/Qt/6.12.1" ./scripts/build_appimage.sh zh release
 ```
 
 The image is written to:
@@ -254,7 +254,7 @@ Keep that file in a writable directory. On first launch the app copies `settings
 
 On Windows, run it from Git Bash with the Qt **MSVC 2022 64-bit** or **MinGW 13.1 64-bit** kit installed. On Linux it cross-compiles. 64-bit Wine (`wine64`) must be installed, and the Qt MinGW kit must sit next to the matching `gcc_64` kit.
 
-The released `aqtinstall` 3.3.0 cannot download Qt 6.12 Windows kits. It looks for `qt6_6120/qt6_6120/Updates.xml`, while Qt publishes the MinGW kit at `qt6_6120/qt6_6120_mingw/Updates.xml`. Install aqt from git, then install the kit:
+The released `aqtinstall` 3.3.0 cannot download Qt 6.12 Windows kits. It looks for `qt6_6121/qt6_6121/Updates.xml`, while Qt publishes the MinGW kit at `qt6_6121/qt6_6121_mingw/Updates.xml`. Install aqt from git, then install the kit:
 
 ```bash
 sudo apt install g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 wine64
@@ -262,14 +262,14 @@ sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw3
 sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
 
 python3 -m pip install --user --upgrade --force-reinstall --no-cache-dir "git+https://github.com/miurahr/aqtinstall.git"
-python3 -m aqt install-qt --outputdir "$HOME/Qt" windows desktop 6.12.0 win64_mingw -m qtmultimedia qttasktree
-ln -sfn win64_mingw "$HOME/Qt/6.12.0/mingw_64"
+python3 -m aqt install-qt --outputdir "$HOME/Qt" windows desktop 6.12.1 win64_mingw -m qtmultimedia qttasktree
+ln -sfn win64_mingw "$HOME/Qt/6.12.1/mingw_64"
 ```
 
-The compiler must be GCC 13 with the posix thread model. aqt writes the kit to `~/Qt/6.12.0/win64_mingw`; the symlink is the path the script expects. Then:
+The compiler must be GCC 13 with the posix thread model. aqt writes the kit to `~/Qt/6.12.1/win64_mingw`; the symlink is the path the script expects. Then:
 
 ```bash
-QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_windows.sh zh release
+QT_ROOT="$HOME/Qt/6.12.1" ./scripts/build_windows.sh zh release
 ```
 
 The zip is written to:

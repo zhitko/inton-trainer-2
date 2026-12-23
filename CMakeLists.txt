@@ -10,7 +10,7 @@ set(CMAKE_CXX_STANDARD 17)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(IntonBase)
 
-find_package(Qt6 6.12 REQUIRED COMPONENTS Quick Multimedia LinguistTools)
+find_package(Qt6 6.12.1 REQUIRED COMPONENTS Quick Multimedia LinguistTools)
 
 # ---------------------------------------------------------------------------
 # OpenMP: on Android the NDK ships libomp (clang runtime) but CMake's
@@ -57,7 +57,7 @@ if(ANDROID)
     add_compile_options("$<$<CONFIG:Release>:-g>")
 endif()
 
-qt_standard_project_setup(REQUIRES 6.12 I18N_TRANSLATED_LANGUAGES en ru)
+qt_standard_project_setup(REQUIRES 6.12.1 I18N_TRANSLATED_LANGUAGES en ru)
 
 qt_add_executable(appinton-trainer-2
     main.cpp
