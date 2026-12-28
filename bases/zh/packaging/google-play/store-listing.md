@@ -253,7 +253,7 @@ Keep replacements in the same folders. Index: `screenshots/README.md`.
 | 7-inch tablet screenshots | 6 portrait captures in `screenshots/tablet7/` (`1200×1920`) |
 | 10-inch tablet screenshots | 6 portrait captures in `screenshots/tablet10/` (`1600×2560`) |
 
-Do not upload the desktop captures in `docs/screenshots/` to Play. The listing
+Do not upload the desktop captures in `docs/screenshots-zh/` to Play. The listing
 shots are Android emulator captures, in portrait, light theme, English UI.
 
 Official field limits:

@@ -104,7 +104,7 @@ A normal training session usually follows this sequence:
 
 The Home screen is the starting point.
 
-![Home screen](./screenshots/home-screen.png)
+![Home screen](./screenshots-zh/home-screen.png)
 
 It provides you with information:
 
@@ -119,7 +119,7 @@ It provides you with information:
 
 This screen lets you browse the available pattern folders.
 
-![Template Categories screen](./screenshots/template-categories-screen.png)
+![Template Categories screen](./screenshots-zh/template-categories-screen.png)
 
 Use it to:
 
@@ -133,7 +133,7 @@ Use it to:
 
 This screen lists the actual reference `.wav` files inside the selected category.
 
-![Template Files screen](./screenshots/template-files-screen.png)
+![Template Files screen](./screenshots-zh/template-files-screen.png)
 
 You can:
 
@@ -148,7 +148,7 @@ You can:
 
 This is the main practice screen.
 
-![Training screen](./screenshots/training-screen.png)
+![Training screen](./screenshots-zh/training-screen.png)
 
 On this page you can:
 
@@ -164,7 +164,7 @@ On this page you can:
 
 This screen is for deeper inspection.
 
-![Advanced Analysis screen](./screenshots/advanced-analysis-screen.png)
+![Advanced Analysis screen](./screenshots-zh/advanced-analysis-screen.png)
 
 This screen is designed for more in-depth analysis. These settings directly affect the performance of the signal analyzer and the quality of the spoken phrase's matching with the reference. These settings are very effective, but if unjustified, they can lead to unpredictable application behavior.
 
@@ -182,7 +182,7 @@ It is recommended to change these advanced settings **only after consulting** wi
 
 This page stores your saved attempts.
 
-![Records screen](./screenshots/records-screen.png)
+![Records screen](./screenshots-zh/records-screen.png)
 
 It allows you to:
 
@@ -197,7 +197,7 @@ It allows you to:
 
 The Settings page controls how the app behaves.
 
-![Settings screen](./screenshots/settings-screen.png)
+![Settings screen](./screenshots-zh/settings-screen.png)
 
 It includes:
 
@@ -215,7 +215,7 @@ IntonTrainer 2-Ch supports three practical training styles. The difference is ma
 
 ### 5.1 Auto mode
 
-![Auto mode (VAD)](./screenshots/settings-screen-vad-auto.png)
+![Auto mode (VAD)](./screenshots-zh/settings-screen-vad-auto.png)
 
 Auto mode is the simplest way to train.
 
@@ -237,7 +237,7 @@ Auto mode is the simplest way to train.
 
 ### 5.2 Guided mode
 
-![Guided mode (VAD)](./screenshots/settings-screen-vad-guided.png)
+![Guided mode (VAD)](./screenshots-zh/settings-screen-vad-guided.png)
 
 Guided mode is the structured training mode.
 
@@ -260,7 +260,7 @@ You can tune the guided-mode timing (listen timeout and post-playback delay) in 
 
 ### 5.3 Manual mode
 
-![Manual mode (VAD)](./screenshots/settings-screen-vad-manual.png)
+![Manual mode (VAD)](./screenshots-zh/settings-screen-vad-manual.png)
 
 Manual mode is used when VAD / automatic speech detection is effectively disabled.
 
@@ -330,7 +330,7 @@ The app gives you feedback in several different ways. Some numbers describe your
 
 The Home screen is your overall progress summary.
 
-![Home screen metrics](./screenshots/home-metrics.png)
+![Home screen metrics](./screenshots-zh/home-metrics.png)
 
 
 | Metric         | Meaning                                                                           | How it changes during progress                                |
@@ -376,7 +376,7 @@ As you improve:
 
 The Training screen is where you see the immediate result of the current attempt.
 
-![Training screen metrics](./screenshots/training-metrics.png)
+![Training screen metrics](./screenshots-zh/training-metrics.png)
 
 
 | Metric                   | Meaning                                                           | How it changes during progress                                                                            |
@@ -398,7 +398,7 @@ A good rule is to treat the Training screen as the "live feedback" page, and the
 
 The Records screen stores your completed attempts for later review.
 
-![Records screen metrics](./screenshots/records-metrics.png)
+![Records screen metrics](./screenshots-zh/records-metrics.png)
 
 
 | Metric            | Meaning                                      | How it changes during progress                    |
@@ -414,7 +414,7 @@ This page is mainly a review and archive page. It keeps the results of your prac
 
 The graphs on the training view are also part of the feedback system:
 
-![Pitch and waveform comparison curves](./screenshots/comparison-curves.png)
+![Pitch and waveform comparison curves](./screenshots-zh/comparison-curves.png)
 
 - the user curve and reference curve show how your intonation shape lines up with the model,
 - large mismatches in the graph often correspond to lower similarity scores,
@@ -469,7 +469,7 @@ A good habit is to stay with a small set of templates and practice them repeated
 
 These are the settings that are typically safe and useful for most users.
 
-![Basic settings section](./screenshots/settings-basic.png)
+![Basic settings section](./screenshots-zh/settings-basic.png)
 
 ### 8.1 Language
 

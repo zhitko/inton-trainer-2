@@ -47,13 +47,18 @@ def load_font(size: int) -> ImageFont.FreeTypeFont:
 
 
 def mark_english(master: Image.Image) -> Image.Image:
+    """Draw the en-US mark: "EN" stacked above "US" in the upper-left corner."""
     icon = master.convert("RGBA")
     draw = ImageDraw.Draw(icon)
-    font = load_font(78)
-    x, y = 62, 46
-    for ch in "EN":
-        draw.text((x, y), ch, font=font, fill=NAVY)
-        y += 78
+    font = load_font(72)
+    labels = ("EN", "US")
+    boxes = [font.getbbox(label, anchor="ls") for label in labels]
+    width = max(box[2] - box[0] for box in boxes)
+    x, baseline = 52, 106
+    for label, box in zip(labels, boxes):
+        left = x + (width - (box[2] - box[0])) // 2
+        draw.text((left - box[0], baseline), label, font=font, fill=NAVY, anchor="ls")
+        baseline += 70
     return icon
 
 
@@ -146,11 +151,9 @@ def main() -> int:
     play_icon = ROOT / "bases" / args.base / "packaging" / "google-play" / f"icon-512-{args.base}.png"
     generic = ROOT / "packaging" / "google-play" / "icon-512.png"
     if args.base == "en" and not args.from_existing:
-        master = generic if generic.exists() else ROOT / "bases" / "zh" / "packaging" / "google-play" / "icon-512.png"
-        if not master.exists():
-            # After the packaging move the generic master lives with the Chinese base.
-            master = ROOT / "bases" / "zh" / "packaging" / "google-play" / "icon-512.png"
-        marked = mark_english(Image.open(master))
+        if not generic.exists():
+            raise SystemExit(f"Missing unmarked master icon: {generic}")
+        marked = mark_english(Image.open(generic))
         tmp = ROOT / "bases" / "en" / "packaging" / "google-play" / "icon-512-en.png"
         save_png(marked, tmp)
         generate("en", tmp)

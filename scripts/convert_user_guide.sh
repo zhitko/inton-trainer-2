@@ -23,13 +23,13 @@
 #   - Host CJK fonts for Chinese examples in PDF (Noto CJK under
 #     /usr/share/fonts/opentype/noto, or Droid Sans Fallback). Override
 #     with CJK_FONTS_DIR.
-#   - The docs/screenshots/ directory may contain PNG files referenced
+#   - The docs/screenshots-*/ directories may contain PNG files referenced
 #     in the markdown; they will be embedded if present.
 #
 # Notes:
 #   - Mermaid blocks become native Word shapes in DOCX (click a box to edit text).
 #   - PDF uses the same layout as vector figures (via Inkscape).
-#   - screenshots/README.md is skipped (asset index, not a guide).
+#   - screenshots-*/README.md is skipped (asset index, not a guide).
 #   - PDF uses LuaLaTeX so missing Han glyphs fall back to Noto Serif CJK SC.
 #   - Pandoc's DOCX --toc is an empty Word field until Word updates it; the
 #     script fills it with heading hyperlinks so LibreOffice shows a real TOC.
@@ -97,7 +97,7 @@ if [[ ! -d "$DOCS_DIR" ]]; then
 fi
 
 mapfile -t MD_FILES < <(
-    find "$DOCS_DIR" -type f -name '*.md' ! -path '*/screenshots/*' ! -path '*/.convert_cache/*' | sort
+    find "$DOCS_DIR" -type f -name '*.md' ! -path '*/screenshots*/*' ! -path '*/.convert_cache/*' | sort
 )
 
 if [[ ${#MD_FILES[@]} -eq 0 ]]; then

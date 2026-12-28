@@ -37,9 +37,9 @@
   <rect x="62" y="49" width="76" height="76" rx="20" fill="#ffffff"/>
   <text x="156" y="77" fill="#334c70" font-family="sans-serif" font-size="15" font-weight="700"
         letter-spacing="2">INTONATION TRAINER 2</text>
-  <rect x="156" y="91" width="116" height="25" rx="12.5" fill="#e4edfc"/>
-  <text x="214" y="108" text-anchor="middle" fill="#45638f" font-family="sans-serif" font-size="12"
-        font-weight="700" letter-spacing="1.2">ENGLISH</text>
+  <rect x="156" y="91" width="180" height="25" rx="12.5" fill="#e4edfc"/>
+  <text x="246" y="108" text-anchor="middle" fill="#45638f" font-family="sans-serif" font-size="12"
+        font-weight="700" letter-spacing="1.2">AMERICAN ENGLISH</text>
 
   <!-- Message -->
   <text x="62" y="190" fill="#243754" font-family="sans-serif" font-size="47" font-weight="700"

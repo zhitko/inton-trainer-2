@@ -3,7 +3,7 @@
 Android captures on the public **Intonation Trainer 2 (Chinese)** listing:
 https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh
 
-Do not use the desktop images in `docs/screenshots/`.
+Do not use the desktop images in `docs/screenshots-zh/`.
 
 Light theme, English UI, portrait. Each folder has the same six screens.
 Filenames are `N_screen_name.png` and match the phone listing order.

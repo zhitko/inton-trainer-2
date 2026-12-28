@@ -495,7 +495,9 @@ android/res/values/colors.xml                              (#F9F9FF background)
 
 The opaque **512×512** Play Console icon for this Chinese edition is
 `bases/zh/packaging/google-play/icon-512-zh.png`. The same file is the source for the
-Android launcher / adaptive icons under `bases/zh/android/res/`. English icons live under `bases/en/`.
+Android launcher / adaptive icons under `bases/zh/android/res/`. English icons live under `bases/en/` and carry the en-US mark ("EN" above "US"),
+drawn by `python3 scripts/generate_base_icons.py en` on the unmarked master
+`packaging/google-play/icon-512.png`.
 
 The upload-ready **1024×500** feature graphic is
 `bases/zh/packaging/google-play/feature-graphic-zh.png` (24-bit sRGB PNG, no alpha).
@@ -638,7 +640,7 @@ Listing screenshots (uploaded): 6 phone (`screenshots/phone/`, `1080×2400`),
 tablet (`screenshots/tablet10/`, `1600×2560`). Screen index:
 `bases/zh/packaging/google-play/screenshots/README.md`.
 
-Do not upload the desktop captures in `docs/screenshots/`.
+Do not upload the desktop captures in `docs/screenshots-zh/`.
 
 ---
 

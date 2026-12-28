@@ -226,7 +226,7 @@ These files live next to this document. Keep replacements in the same folders.
 | 7-inch tablet screenshots | Capture 6 portrait shots (`1200×1920`) |
 | 10-inch tablet screenshots | Capture 6 portrait shots (`1600×2560`) |
 
-Do not upload the desktop captures in `docs/screenshots/`, and do not reuse the
+Do not upload the desktop captures in `docs/screenshots-en-us/`, and do not reuse the
 Chinese listing screenshots. The listing shots must be Android emulator captures
 of this English edition, in portrait, light theme, English UI.
 
