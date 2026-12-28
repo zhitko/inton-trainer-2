@@ -28,9 +28,9 @@ The application provides 58 reference audio templates in 14 categories:
 | 07 Commands | 3 | Short instructions and orders |
 | 08 Exclamatory sentences | 2 | Exclamations that begin with *how* or *what* |
 | 09 Direct address | 2 | Addressing a person by name |
-| 10 Introductory phras | 2 | Introductory phrases and clauses at the start of a sentence |
+| 10 Introductory phrases | 2 | Introductory phrases and clauses at the start of a sentence |
 | 11 Announcement | 3 | Short announcement-style phrases |
-| 12 Differet acent | 6 | The same sentence with the stress on different words |
+| 12 Different accents | 6 | The same sentence with the stress on different words |
 | 13 Questions - Answers | 8 | Short question-and-answer exchanges |
 | 14 Reading a text aloud | 8 | Consecutive sentences from a short text about American accent training |
 
