@@ -15,14 +15,16 @@ as a translation.
 
 **What’s new** is written per Play upload / git tag (`MAJOR.MINOR.PATCH`).
 Keep an EN+RU block for each tag. This American English package has not been
-uploaded yet. When the first tag is uploaded, add a What’s new section and
-paste it into the Console release notes for that AAB.
+uploaded yet. The first upload notes below are for **1.0.1**. When a later
+tag is uploaded, add a new What’s new section and paste it into the Console
+release notes for that AAB.
 
 | Field | EN | RU |
 |---|---:|---:|
 | App name | 30 / 30 | 30 / 30 |
 | Short description | 68 / 80 | 77 / 80 |
 | Full description | 2,197 / 4,000 | 2,236 / 4,000 |
+| What’s new (1.0.1) | 207 / 500 | 206 / 500 |
 
 ---
 
@@ -111,9 +113,11 @@ Privacy policy: https://intontrainer.by/intontrainer2policy.html
 Open-source licences and source notices are available in the app.
 ```
 
-### What’s new
+### What’s new (version 1.0.1)
 
-Add a block here when the first American English Play tag is uploaded.
+```
+Initial Android release. Practice bundled American English intonation phrases with guided, automatic, or manual recording. Compare your pitch contour with the reference on the device and keep scores locally.
+```
 
 ### Graphic alt text (optional, ≤140 characters each)
 
@@ -197,9 +201,11 @@ remains **Intonation Trainer 2 (English)**.
 Лицензии открытого ПО и сведения об исходном коде доступны в приложении.
 ```
 
-### What’s new
+### What’s new (version 1.0.1)
 
-Add a Russian block here when the first American English Play tag is uploaded.
+```
+Первый выпуск для Android. Тренировка интонации американского английского в режимах с подсказкой, автоматическом и ручном. Сравнение контура тона с эталоном на устройстве и локальное сохранение результатов.
+```
 
 ### Graphic alt text (optional, ≤140 characters each)
 
