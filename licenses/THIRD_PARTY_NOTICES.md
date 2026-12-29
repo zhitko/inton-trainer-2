@@ -74,11 +74,11 @@ Source and licence information: https://fontawesome.com/license/free
 ## LLVM OpenMP runtime
 
 The Android package dynamically links `libomp.so` from Android NDK
-27.2.12479018 (r27c). LLVM OpenMP is licensed under the Apache License 2.0 with
+30.0.16248370 (r30). LLVM OpenMP is licensed under the Apache License 2.0 with
 LLVM Exceptions. The complete applicable text is included as
 `LLVM-OpenMP-LICENSE.txt`.
 
-Source: https://github.com/llvm/llvm-project/tree/llvmorg-18.1.8/openmp
+Source: https://github.com/llvm/llvm-project/tree/2d287f51eff2a5fbf84458a33f7fb2493cf67965/openmp
 
 ## Android platform dependencies
 

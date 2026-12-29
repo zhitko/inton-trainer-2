@@ -63,7 +63,7 @@ Override any of these with environment variables; the values below are the scrip
 | Qt host tools | `$QT_ROOT/gcc_64` |
 | `QT_ROOT` | `$HOME/Qt/6.12.1` |
 | Android SDK | `$ANDROID_SDK` → `$HOME/Android/Sdk` |
-| Android NDK | `$ANDROID_NDK` → `$ANDROID_SDK/ndk/27.2.12479018` (Clang 18) |
+| Android NDK | `$ANDROID_NDK` → `$ANDROID_SDK/ndk/30.0.16248370` (Clang 21). Must match Qt 6.12.1; NDK r27 `libc++_shared.so` cannot load Qt Multimedia. |
 | Build tools | `36.0.0` |
 | Target / compile SDK | **36** (`platforms;android-36` must be installed) |
 | Min SDK | 26 (Android 8.0) |
@@ -238,12 +238,12 @@ cmake \
   -S . \
   -B build_android_zh_arm64-v8a \
   -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE="$HOME/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \
+  -DCMAKE_TOOLCHAIN_FILE="$HOME/Android/Sdk/ndk/30.0.16248370/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=android-26 \
   -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON \
-  -DANDROID_NDK="$HOME/Android/Sdk/ndk/27.2.12479018" \
-  -DCMAKE_ANDROID_NDK="$HOME/Android/Sdk/ndk/27.2.12479018" \
+  -DANDROID_NDK="$HOME/Android/Sdk/ndk/30.0.16248370" \
+  -DCMAKE_ANDROID_NDK="$HOME/Android/Sdk/ndk/30.0.16248370" \
   -DCMAKE_FIND_ROOT_PATH="$HOME/Qt/6.12.1/android_arm64_v8a" \
   -DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.1/android_arm64_v8a" \
   -DQT_HOST_PATH="$HOME/Qt/6.12.1/gcc_64" \
@@ -358,8 +358,8 @@ the AAB so Play-generated APKs mmap `.so` files on 16 KB devices.
 
 What the repo does:
 
-1. **ELF 16 KB alignment (NDK r27).** NDK r28+ aligns by default; r27 does
-   not. `CMakeLists.txt` adds `-Wl,-z,max-page-size=16384` and
+1. **ELF 16 KB alignment.** NDK r30 aligns 64-bit `LOAD` segments by default.
+   `CMakeLists.txt` still adds `-Wl,-z,max-page-size=16384` and
    `-Wl,-z,common-page-size=16384` to `appinton-trainer-2`.
    `scripts/build_android.sh` also passes `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON`.
    SPTK and alglib are statically linked into `libappinton-trainer-2_<abi>.so`,

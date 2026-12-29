@@ -167,7 +167,7 @@ Home
 
 ### Android Build Requirements (optional)
 
-- **Android NDK**: 26+ (with LLVM/clang toolchain)
+- **Android NDK**: r30 / 30.0.16248370 (must match Qt 6.12.1; older NDKs miss libc++ symbols used by Qt Multimedia)
 - **Java**: 21 (required by Qt 6.12 Gradle packaging for AAB/APK)
 - **Android SDK**: compileSdk 35+, build tools 35+
 

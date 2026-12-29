@@ -311,7 +311,7 @@ if(ANDROID)
         QT_ANDROID_LEGACY_PACKAGING FALSE
     )
     # Google Play (API 35+ / 16 KB page size): ELF LOAD segments must be
-    # 16 KB aligned. NDK r27 does not default to this (r28+ does).
+    # 16 KB aligned. NDK r28+ does this by default; keep the flags explicit.
     target_link_options(appinton-trainer-2 PRIVATE
         "-Wl,-z,max-page-size=16384"
         "-Wl,-z,common-page-size=16384"

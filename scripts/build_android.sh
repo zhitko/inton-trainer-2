@@ -23,7 +23,10 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
 ANDROID_SDK="${ANDROID_SDK:-$HOME/Android/Sdk}"
-ANDROID_NDK="${ANDROID_NDK:-$ANDROID_SDK/ndk/27.2.12479018}"
+# Qt 6.12.1 Android libraries are built with NDK r30. Older NDKs ship a
+# libc++_shared.so that lacks symbols such as std::__ndk1::__hash_memory,
+# so Qt Multimedia fails to load at startup.
+ANDROID_NDK="${ANDROID_NDK:-$ANDROID_SDK/ndk/30.0.16248370}"
 # Qt 6.12 Android packaging uses Gradle 9.5.1 / AGP 9.2.1 and requires JDK 21.
 JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
 

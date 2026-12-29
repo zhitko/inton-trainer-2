@@ -18,7 +18,7 @@
 set -euo pipefail
 
 ANDROID_SDK="${ANDROID_SDK:-$HOME/Android/Sdk}"
-ANDROID_NDK="${ANDROID_NDK:-$ANDROID_SDK/ndk/27.2.12479018}"
+ANDROID_NDK="${ANDROID_NDK:-$ANDROID_SDK/ndk/30.0.16248370}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RED=$'\033[31m'
