@@ -38,7 +38,9 @@ Launcher icons for the APK/AAB are generated from `icon-512-en.png` into
 ## Release tags
 
 Every Play AAB is built from an annotated git tag. This English package has
-its own `versionCode` sequence, independent of the Chinese listing. Build with:
+its own Play listing. The first English upload tag is **`1.0.2`**
+(`versionCode` 3). Existing tags `1.0.0` and `1.0.1` are the Chinese Play
+releases; do not reuse or move them. Build with:
 
 ```bash
 INTON_BASE=en ./scripts/build_android.sh arm64-v8a release

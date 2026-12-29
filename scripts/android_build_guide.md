@@ -2,7 +2,7 @@
 
 Package id: `by.intoncore.intontrainer2.zh` (Chinese edition) or `by.intoncore.intontrainer2.en` (English edition). Choose the base with `INTON_BASE=zh|en` (default `zh`). Native library: `libappinton-trainer-2_<abi>.so`. Each language is a separate Play listing; the package id cannot be changed after the first upload.
 
-Every Google Play upload is built from a **git tag**. Current production release: tag **`1.0.1`** (`versionName` `1.0.1`, `versionCode` 2). Public listing: [Intonation Trainer 2 (Chinese)](https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh). See [Release versioning](#release-versioning-git-tags) below.
+Every Google Play upload is built from a **git tag**. Chinese production release: tag **`1.0.1`** (`versionName` `1.0.1`, `versionCode` 2). Public listing: [Intonation Trainer 2 (Chinese)](https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh). English first upload tag: **`1.0.2`** (`versionName` `1.0.2`, `versionCode` 3). See [Release versioning](#release-versioning-git-tags) below.
 
 ## Release versioning (git tags)
 
@@ -26,29 +26,32 @@ Default bump is **PATCH** unless the release notes call for minor or major. Ever
 
 | Git tag | `versionName` | `versionCode` | Play track |
 |---|---|---|---|
-| `1.0.0` | `1.0.0` | 1 | Internal testing |
-| `1.0.1` | `1.0.1` | 2 | Production (public) |
+| `1.0.0` | `1.0.0` | 1 | Chinese internal testing |
+| `1.0.1` | `1.0.1` | 2 | Chinese production (public) |
+| `1.0.2` | `1.0.2` | 3 | English first upload (`by.intoncore.intontrainer2.en`) |
 
 ### Next Play upload
 
 1. Choose the next semver (PATCH unless a MINOR/MAJOR is warranted).
 2. Update `CMakeLists.txt`: `project(inton-trainer-2 VERSION x.y.z)` and `QT_ANDROID_VERSION_CODE` (previous + 1).
 3. Record the row in the table above. Update the version line in this intro.
-4. Add English and Russian **What’s new** for that version in `bases/zh/packaging/google-play/store-listing.md`.
+4. Add English and Russian **What’s new** for that version in the matching listing: `bases/zh/packaging/google-play/store-listing.md` or `bases/en/packaging/google-play/store-listing.md`.
 5. Commit the version bump, then create an annotated tag on that commit:
 
 ```bash
-git tag -a 1.0.2 -m "Play release 1.0.2 (versionCode 3)"
+git tag -a 1.0.3 -m "Play release 1.0.3 (versionCode 4)"
 ```
 
 6. Build the signed AAB **from the tag**, not from a dirty working tree:
 
 ```bash
-git checkout 1.0.2
+git checkout 1.0.3
 INTON_BASE=zh ./scripts/build_android.sh arm64-v8a release
+# English edition:
+# INTON_BASE=en ./scripts/build_android.sh arm64-v8a release
 ```
 
-7. Upload `build_android_zh_arm64-v8a/android-build/build/outputs/bundle/release/android-build-release.aab` to Play. Paste the matching What’s new from `bases/zh/packaging/google-play/store-listing.md`.
+7. Upload the matching AAB to Play (`build_android_zh_arm64-v8a/...` or `build_android_en_arm64-v8a/...`). Paste the matching What’s new from that edition’s `store-listing.md`.
 8. Keep the tag (and a source archive of that tag) for as long as the binary is distributed — required for the ALGLIB/GPL source offer. See `licenses/THIRD_PARTY_NOTICES.md`.
 
 Do not upload an AAB that does not correspond to a tag. If the Console rejects an artifact, fix it, bump PATCH + `versionCode`, tag again, and upload the new AAB.
@@ -436,7 +439,7 @@ CMake fills `@INTON_PACKAGE_NAME@` and `@INTON_APP_NAME@` from the selected base
 - Required feature: `android.hardware.microphone`
 - Portrait only (`android:screenOrientation="portrait"`)
 - Min SDK 26, target / compile SDK 36
-- Version placeholders `%%INSERT_VERSION_CODE%%` / `%%INSERT_VERSION_NAME%%` (filled from CMake: `QT_ANDROID_VERSION_CODE` and `PROJECT_VERSION`). Those must match the git tag for the Play upload. Current tag `1.0.1` is code `2`, name `1.0.1`.
+- Version placeholders `%%INSERT_VERSION_CODE%%` / `%%INSERT_VERSION_NAME%%` (filled from CMake: `QT_ANDROID_VERSION_CODE` and `PROJECT_VERSION`). Those must match the git tag for the Play upload. Current English tag `1.0.2` is code `3`, name `1.0.2`. Chinese production remains tag `1.0.1`, code `2`.
 - `<meta-data android:name="android.app.lib_name" android:value="appinton-trainer-2"/>` is set **manually**
 - Launcher icon: `@mipmap/ic_launcher`
 - Round launcher icon: `@mipmap/ic_launcher_round`
@@ -660,6 +663,7 @@ documentation on **13 September 2026**.
 | Target / compile SDK 36 | Complies with the API 36 requirement for new apps and updates since 31 August 2026 |
 | Version 1.0.0 / `versionCode` 1 | First internal-testing upload; git tag `1.0.0` |
 | Version 1.0.1 / `versionCode` 2 | Production release; git tag `1.0.1` (gesture-nav SafeArea, responsive training/home layout). Public listing: [by.intoncore.intontrainer2.zh](https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh) |
+| Version 1.0.2 / `versionCode` 3 | English first upload; git tag `1.0.2`. Package `by.intoncore.intontrainer2.en` (listing not yet published) |
 | Storage / media permissions removed | `RECORD_AUDIO` only; Qt `INTERNET` stripped |
 | 16 KB page-size compatibility | ELF `LOAD` `2**14` on all packaged 64-bit `.so` (app, Qt 6.12.1, FFmpeg, `libc++_shared`); uncompressed JNI libs (`extractNativeLibs=false`); APK `zipalign -c -P 16`; AAB `PAGE_ALIGNMENT_16K` `enabled=1`. `build_android.sh` runs `scripts/check_16kb_alignment.sh`. Last recorded 8 October 2026 on Qt 6.12 arm64-v8a release artifacts (198 aligned 64-bit libraries). |
 | Android App Bundle | `build_android.sh` produces the AAB required for new Play apps |

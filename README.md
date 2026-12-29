@@ -303,7 +303,7 @@ See `scripts/android_build_guide.md` for signing, target SDK 36, and Play Consol
 
 The Chinese edition is published at
 [play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh](https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh).
-Google Play uploads are built from annotated git tags (`MAJOR.MINOR.PATCH`, currently `1.0.1`). Increment `QT_ANDROID_VERSION_CODE` and create a new tag for every Play AAB.
+Google Play uploads are built from annotated git tags (`MAJOR.MINOR.PATCH`). Chinese production is `1.0.1`; the English first-upload tag is `1.0.2`. Increment `QT_ANDROID_VERSION_CODE` and create a new tag for every Play AAB.
 
 An emulator launch script is also available:
 
