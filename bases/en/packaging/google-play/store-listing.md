@@ -1,6 +1,6 @@
 # Google Play store listing copy
 
-English edition listing (not yet published):
+American English edition listing (not yet published):
 `by.intoncore.intontrainer2.en`
 
 Paste these fields into Play Console:
@@ -14,15 +14,15 @@ emojis, or decorative symbols. Keep the default listing in English; add Russian
 as a translation.
 
 **What’s new** is written per Play upload / git tag (`MAJOR.MINOR.PATCH`).
-Keep an EN+RU block for each tag. This English package has not been uploaded
-yet. When the first tag is uploaded, add a What’s new section and paste it
-into the Console release notes for that AAB.
+Keep an EN+RU block for each tag. This American English package has not been
+uploaded yet. When the first tag is uploaded, add a What’s new section and
+paste it into the Console release notes for that AAB.
 
 | Field | EN | RU |
 |---|---:|---:|
-| App name | 30 / 30 | 26 / 30 |
-| Short description | 72 / 80 | 76 / 80 |
-| Full description | 2,033 / 4,000 | 2,058 / 4,000 |
+| App name | 30 / 30 | 30 / 30 |
+| Short description | 68 / 80 | 77 / 80 |
+| Full description | 2,197 / 4,000 | 2,236 / 4,000 |
 
 ---
 
@@ -44,7 +44,7 @@ into the Console release notes for that AAB.
 The privacy-policy URL is also required under **App content** and **Data safety**.
 It must stay identical to the in-app / website notice.
 
-This listing is the **English** edition (`by.intoncore.intontrainer2.en`).
+This listing is the **American English** edition (`by.intoncore.intontrainer2.en`).
 The Chinese edition is a separate Play app:
 https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh
 
@@ -59,20 +59,22 @@ Intonation Trainer 2 (English)
 ```
 
 30 / 30 characters. Matches the Android launcher label (`QT_ANDROID_APP_NAME` /
-manifest). Keep the trained language in brackets so editions stay distinct.
+manifest). “American English” does not fit the 30-character Play limit together
+with this title. Keep the trained language in brackets so editions stay distinct.
+The descriptions below name the trained variety: American English.
 
 ### Short description
 
 ```
-Practice English intonation with on-device pitch comparison and feedback
+Practice American English intonation with on-device pitch comparison
 ```
 
 ### Full description
 
 ```
-Intonation Trainer 2 (English) is a practice tool for speech melody. Listen to a native reference, record the same phrase, and see how closely your pitch contour matches.
+Intonation Trainer 2 (English) helps you practice American English speech melody. Listen to a native reference, record the same phrase, and see how closely your pitch contour matches.
 
-The app includes an English intonation library: tone patterns, comparison pairs, usage examples, short dialogues, prose, poetry, a musical scale, and tongue twisters.
+The app includes 58 American English templates in 14 categories: statements, special questions, general questions, alternative questions, tag questions, lists, commands, exclamations, direct address, introductory phrases, announcements, stress contrasts, question-and-answer exchanges, and reading a short text aloud.
 
 How to practice
 1. Open a phrase from the library.
@@ -111,7 +113,7 @@ Open-source licences and source notices are available in the app.
 
 ### What’s new
 
-Add a block here when the first English Play tag is uploaded.
+Add a block here when the first American English Play tag is uploaded.
 
 ### Graphic alt text (optional, ≤140 characters each)
 
@@ -122,9 +124,9 @@ scored overlay → Settings.
 | Asset | Alt text |
 |---|---|
 | App icon | Intonation Trainer 2 (English) mark on a light square |
-| Feature graphic | English intonation training graphic with listening, recording, a similarity score, and overlaid pitch contours |
+| Feature graphic | American English intonation training graphic with listening, recording, a similarity score, and overlaid pitch contours |
 | Phone screenshot 1 | Home screen with Start Training and progress statistics |
-| Phone screenshot 2 | Phrase library with English intonation category folders |
+| Phone screenshot 2 | Phrase library with American English intonation category folders |
 | Phone screenshot 3 | Phrase list with practice filters |
 | Phone screenshot 4 | Training screen showing the reference pitch contour |
 | Phone screenshot 5 | Training result with a high score and overlaid pitch contours |
@@ -140,25 +142,25 @@ default English listing.
 ### App name
 
 ```
-Тренер интонации 2 (англ.)
+Тренер интонации 2 (ам. англ.)
 ```
 
-26 / 30 characters. The full word «английский» does not fit the 30-character
-Play limit together with this title. The launcher on the device remains
-**Intonation Trainer 2 (English)**.
+30 / 30 characters. The full phrase «американский английский» does not fit the
+30-character Play limit together with this title. The launcher on the device
+remains **Intonation Trainer 2 (English)**.
 
 ### Short description
 
 ```
-Тренируйте английскую интонацию, сравнивая мелодику с эталоном на устройстве
+Тренируйте интонацию американского английского, сравнивая мелодику с эталоном
 ```
 
 ### Full description
 
 ```
-«Тренер интонации 2 (английский)» помогает отрабатывать речевую мелодику: вы слушаете эталон, записываете ту же фразу и видите, насколько контур вашего тона совпадает с образцом.
+«Тренер интонации 2 (американский английский)» помогает отрабатывать речевую мелодику американского английского: вы слушаете эталон, записываете ту же фразу и видите, насколько контур вашего тона совпадает с образцом.
 
-В приложении есть библиотека английской интонации: тоновые модели, пары для сравнения, примеры употребления, короткие диалоги, проза, стихи, музыкальная гамма и скороговорки.
+В приложении 58 эталонов американского английского в 14 категориях: утверждения, специальные вопросы, общие вопросы, альтернативные вопросы, разделительные вопросы, перечисления, команды, восклицания, обращения, вводные фразы, объявления, разные ударения, диалоги «вопрос — ответ» и чтение короткого текста вслух.
 
 Как заниматься
 1. Откройте фразу из библиотеки.
@@ -197,16 +199,16 @@ Play limit together with this title. The launcher on the device remains
 
 ### What’s new
 
-Add a Russian block here when the first English Play tag is uploaded.
+Add a Russian block here when the first American English Play tag is uploaded.
 
 ### Graphic alt text (optional, ≤140 characters each)
 
 | Asset | Alt text |
 |---|---|
 | Иконка | Знак Intonation Trainer 2 (English) на светлом квадрате |
-| Рекламный графический файл | Тренировка английской интонации: прослушивание, запись, процент сходства и два контура тона |
+| Рекламный графический файл | Тренировка интонации американского английского: прослушивание, запись, процент сходства и два контура тона |
 | Скриншот 1 | Главный экран с кнопкой старта тренировки и статистикой прогресса |
-| Скриншот 2 | Библиотека фраз с папками категорий английской интонации |
+| Скриншот 2 | Библиотека фраз с папками категорий интонации американского английского |
 | Скриншот 3 | Список фраз с фильтрами практики |
 | Скриншот 4 | Экран тренировки с эталонным контуром тона |
 | Скриншот 5 | Результат тренировки с высокой оценкой и наложением контуров |
@@ -222,13 +224,13 @@ These files live next to this document. Keep replacements in the same folders.
 |---|---|
 | App icon | `icon-512-en.png` in this folder (512×512, 32-bit PNG with alpha, ≤1024 KB). Source for the Android launcher icons in `bases/en/android/res/` |
 | Feature graphic | `feature-graphic-en.png` (1024×500, 24-bit sRGB PNG, no alpha); editable source: `feature-graphic-en.svg` |
-| Phone screenshots | Capture 6 portrait shots after the English APK is installed (`1080×2400`) |
+| Phone screenshots | Capture 6 portrait shots after the American English APK is installed (`1080×2400`) |
 | 7-inch tablet screenshots | Capture 6 portrait shots (`1200×1920`) |
 | 10-inch tablet screenshots | Capture 6 portrait shots (`1600×2560`) |
 
 Do not upload the desktop captures in `docs/screenshots-en-us/`, and do not reuse the
 Chinese listing screenshots. The listing shots must be Android emulator captures
-of this English edition, in portrait, light theme, English UI.
+of this American English edition, in portrait, light theme, English UI.
 
 Official field limits:
 [Create and set up your app](https://support.google.com/googleplay/android-developer/answer/9859152),
