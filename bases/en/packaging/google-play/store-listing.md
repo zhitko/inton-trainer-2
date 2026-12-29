@@ -119,7 +119,7 @@ Add a block here when the first American English Play tag is uploaded.
 
 Use these if Play Console asks for alt text on listing artwork.
 Listing order is Home → library → phrase list → reference contour →
-scored overlay → Settings.
+scored overlay → Settings. Filenames: `screenshots/README.md`.
 
 | Asset | Alt text |
 |---|---|
@@ -219,14 +219,15 @@ Add a Russian block here when the first American English Play tag is uploaded.
 ## Listing graphics (not text)
 
 These files live next to this document. Keep replacements in the same folders.
+Index: `screenshots/README.md`.
 
 | Asset | Spec |
 |---|---|
 | App icon | `icon-512-en.png` in this folder (512×512, 32-bit PNG with alpha, ≤1024 KB). Source for the Android launcher icons in `bases/en/android/res/` |
 | Feature graphic | `feature-graphic-en.png` (1024×500, 24-bit sRGB PNG, no alpha); editable source: `feature-graphic-en.svg` |
-| Phone screenshots | Capture 6 portrait shots after the American English APK is installed (`1080×2400`) |
-| 7-inch tablet screenshots | Capture 6 portrait shots (`1200×1920`) |
-| 10-inch tablet screenshots | Capture 6 portrait shots (`1600×2560`) |
+| Phone screenshots | 6 portrait captures in `screenshots/phone/` (`1080×2400`) |
+| 7-inch tablet screenshots | 6 portrait captures in `screenshots/tablet7/` (`1200×1920`) |
+| 10-inch tablet screenshots | 6 portrait captures in `screenshots/tablet10/` (`1600×2560`) |
 
 Do not upload the desktop captures in `docs/screenshots-en-us/`, and do not reuse the
 Chinese listing screenshots. The listing shots must be Android emulator captures

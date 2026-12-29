@@ -13,7 +13,10 @@ https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh
 | `icon-512-en.png` | Same English listing icon (upload this for `.en`). Also the source for the Android launcher icons in `bases/en/android/res/` |
 | `feature-graphic-en.png` | Upload-ready English-edition feature graphic (1024×500, 24-bit sRGB PNG, no alpha) |
 | `feature-graphic-en.svg` | Editable vector source for the feature graphic; do not upload this file |
-| `screenshots/` | Capture phone and tablet shots from the English APK before the first Play upload |
+| `screenshots/phone/` | 6 portrait phone captures (`1080×2400`) for the Play listing |
+| `screenshots/tablet7/` | 6 portrait 7-inch tablet captures (`1200×1920`) for the Play listing |
+| `screenshots/tablet10/` | 6 portrait 10-inch tablet captures (`1600×2560`) for the Play listing |
+| `screenshots/README.md` | Filename-to-screen index for those captures |
 
 Launcher icons for the APK/AAB are generated from `icon-512-en.png` into
 `bases/en/android/res/` (legacy, round, and adaptive foreground).
@@ -26,7 +29,8 @@ Launcher icons for the APK/AAB are generated from `icon-512-en.png` into
 3. Add a **Russian** translation and paste the RU fields.
 4. Upload `icon-512-en.png`.
 5. Upload `feature-graphic-en.png`.
-6. Upload the phone, 7-inch, and 10-inch screenshots after they are captured.
+6. Upload the phone, 7-inch, and 10-inch screenshots from `screenshots/`
+   (index in `screenshots/README.md`).
 7. Open **Store settings** and fill category, tags, email, and website.
 8. Paste the privacy-policy URL in **App content** / **Data safety**:
    https://intontrainer.by/intontrainer2policy.html
